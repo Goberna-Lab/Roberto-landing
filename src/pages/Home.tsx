@@ -5,20 +5,22 @@ import circleArrow from '../assets/icons/circle-arrow.svg?raw'
 import { CtaLink, Txt } from '../components/ui'
 import { FinalCta } from '../components/sections'
 import { Proposito } from '../components/Proposito'
+import { MATERIA } from '../data/materia'
 import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
 import './Home.css'
 
 /*
- * Materia & oficio: recorte de cada foto dentro de materia.webp (1750×1162 en
- * x 85, y 420), separadas por líneas blancas de ~6px. Las 2 de abajo a la
- * izquierda son fotos nuevas del XD que van encima.
+ * Materia & oficio: celdas de la grilla del XD (x, y, ancho, alto en la sección),
+ * en orden de lectura y separadas por ~6px. Las fotos salen de data/materia.ts.
  */
-const MATERIA_CROPS: [x: number, y: number, w: number, h: number][] = [
-  [0, 0, 580.8, 578.8],
-  [586.6, 0, 577.8, 578.8],
-  [1168.3, 0, 581.7, 578.8],
-  [1168.3, 581.7, 581.7, 580.3],
+const MATERIA_CELLS: [x: number, y: number, w: number, h: number][] = [
+  [85, 420, 580.8, 578.8],
+  [671.6, 420, 577.8, 578.8],
+  [1253.3, 420, 581.7, 578.8],
+  [86, 1004, 578, 578],
+  [672, 1004, 578, 578],
+  [1253.3, 1001.7, 581.7, 580.3],
 ]
 
 /** Botón circular con flecha (Componente 8 del XD). Hover: relleno dorado, flecha crema. */
@@ -245,26 +247,15 @@ export function Home() {
         <Txt x={689} y={191} f="p" w={700} s={84} lh={85} up c="var(--navy)" as="h2" className="tw-title">
           <TW text={'El valor también está\nen los detalles.'} />
         </Txt>
-        <img
-          className="abs" src={asset('materia.webp')} alt="Detalles de acabados: metal, cristal, cinta y estuche"
-          width={1750} height={1162} loading="lazy" decoding="async" style={{ left: 85, top: 420, objectFit: 'cover' }}
-        />
-        {/* Las otras 4 fotos de la grilla, recortadas de materia.webp, con el mismo zoom al pasar el mouse */}
-        {MATERIA_CROPS.map(([x, y, w, h]) => (
-          <div key={`${x}-${y}`} className="abs materia__tile" style={{ left: 85 + x, top: 420 + y, width: w, height: h }}>
-            <div
-              className="materia__crop"
-              style={{ backgroundImage: `url(${asset('materia.webp')})`, backgroundPosition: `${-x}px ${-y}px` }}
-            />
-          </div>
-        ))}
-        {/* Fotos nuevas del XD sobre la grilla; al pasar el mouse, zoom (estado del XD) */}
-        <div className="abs materia__tile" style={{ left: 86, top: 1004, width: 578, height: 578 }}>
-          <img src={asset('materia-diplomas.webp')} alt="Diplomas Goberna" loading="lazy" />
-        </div>
-        <div className="abs materia__tile" style={{ left: 672, top: 1004, width: 578, height: 578 }}>
-          <img src={asset('materia-sello.webp')} alt="Sello de lacre Goberna" loading="lazy" />
-        </div>
+        {/* Las 6 fotos de la grilla en las celdas del XD; al pasar el mouse, zoom (estado del XD) */}
+        {MATERIA.map((m, i) => {
+          const [x, y, w, h] = MATERIA_CELLS[i]
+          return (
+            <div key={m.src} className="abs materia__tile" style={{ left: x, top: y, width: w, height: h }}>
+              <img src={m.src} alt={m.alt} loading="lazy" decoding="async" style={{ objectPosition: m.pos }} />
+            </div>
+          )
+        })}
       </section>
 
       <FinalCta />

@@ -374,12 +374,6 @@
   transition: scale 0.6s ease-out;
 }
 
-.m-tile img.is-crop {
-  inset: auto;
-  max-width: none;
-  object-fit: fill;
-}
-
 .m-tile:active img {
   scale: 1.06;
 }

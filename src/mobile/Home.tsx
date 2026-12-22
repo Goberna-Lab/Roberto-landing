@@ -4,6 +4,8 @@ import circleArrow from '../assets/icons/circle-arrow.svg?raw'
 import { TW } from '../components/typewriter'
 import { CtaLink, FinalCta, Kicker, Rule, Shine, Svg, Title } from './ui'
 import { Sheet } from './Sheet'
+import { MATERIA } from '../data/materia'
+import type { MateriaPhoto } from '../data/materia'
 import './home.css'
 
 /** Separa un texto en palabras que se entintan con el scroll (`data-words`). */
@@ -26,32 +28,9 @@ const UNIVERSES = [
   { id: 'libros', n: '04', img: 'banner-biblioteca.webp', pos: '13% 50%', title: 'Biblioteca del poder', sub: 'Libros, packs y ediciones premium', href: '#/biblioteca' },
 ]
 
-/*
- * Materia & oficio: las 6 fotos de la grilla del XD en orden de lectura. Cuatro
- * son recortes de materia.webp (1750×1162 en el XD; caja x, y, ancho, alto) y
- * dos son fotos propias.
- */
-type Tile = { alt: string; src: string; crop?: [x: number, y: number, w: number, h: number] }
-const MATERIA = asset('materia.webp')
-const TILES: Tile[] = [
-  { alt: 'Detalle del relieve de una medalla', src: MATERIA, crop: [0, 0, 580.8, 578.8] },
-  { alt: 'Detalle del grabado de una medalla', src: MATERIA, crop: [586.6, 0, 577.8, 578.8] },
-  { alt: 'Detalle de un reconocimiento de cristal', src: MATERIA, crop: [1168.3, 0, 581.7, 578.8] },
-  { alt: 'Diplomas Goberna', src: asset('materia-diplomas.webp') },
-  { alt: 'Sello de lacre Goberna', src: asset('materia-sello.webp') },
-  { alt: 'Detalle de un estuche', src: MATERIA, crop: [1168.3, 581.7, 581.7, 580.3] },
-]
-
-/** Foto de la grilla; los recortes se posicionan en % para cualquier tamaño. */
-function TileImg({ t, eager }: { t: Tile; eager?: boolean }) {
-  if (!t.crop) return <img src={t.src} alt={t.alt} loading={eager ? undefined : 'lazy'} decoding="async" />
-  const [x, y, w, h] = t.crop
-  return (
-    <img
-      src={t.src} alt={t.alt} loading={eager ? undefined : 'lazy'} decoding="async" className="is-crop"
-      style={{ left: `${(-x / w) * 100}%`, top: `${(-y / h) * 100}%`, width: `${(1750 / w) * 100}%`, height: `${(1162 / h) * 100}%` }}
-    />
-  )
+/** Foto de la grilla de Materia & oficio, encuadrada en su celda cuadrada. */
+function TileImg({ t, eager }: { t: MateriaPhoto; eager?: boolean }) {
+  return <img src={t.src} alt={t.alt} loading={eager ? undefined : 'lazy'} decoding="async" style={{ objectPosition: t.pos }} />
 }
 
 /**
@@ -220,7 +199,7 @@ export function Home() {
           <Rule />
         </div>
         <ul className="m-materia__grid m-wrap">
-          {TILES.map((t, i) => (
+          {MATERIA.map((t, i) => (
             <li key={i} data-reveal>
               <button type="button" className="m-tile" onClick={() => setZoom(i)} aria-label={`Ampliar foto: ${t.alt}`} aria-haspopup="dialog">
                 <TileImg t={t} />
@@ -233,12 +212,12 @@ export function Home() {
       <FinalCta />
 
       {zoom !== null && (
-        <Sheet label={TILES[zoom].alt} onClose={() => setZoom(null)}>
-          <p className="m-kicker">Materia &amp; oficio · {zoom + 1} / {TILES.length}</p>
+        <Sheet label={MATERIA[zoom].alt} onClose={() => setZoom(null)}>
+          <p className="m-kicker">Materia &amp; oficio · {zoom + 1} / {MATERIA.length}</p>
           <div className="m-tile is-large">
-            <TileImg t={TILES[zoom]} eager />
+            <TileImg t={MATERIA[zoom]} eager />
           </div>
-          <p className="m-sheet__caption">{TILES[zoom].alt}</p>
+          <p className="m-sheet__caption">{MATERIA[zoom].alt}</p>
         </Sheet>
       )}
     </>
