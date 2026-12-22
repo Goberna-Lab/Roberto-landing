@@ -2,7 +2,7 @@
 .books {
   position: absolute;
   width: 1256px;
-  height: 690px;
+  height: 700px; /* 690 del XD + el borde de foco del botón de compra */
   overflow: hidden;
 }
 
@@ -264,4 +264,87 @@
 .packs__amazon-link:focus-visible .packs__amazon.is-big {
   outline: 2px solid var(--gold);
   outline-offset: 6px;
+}
+
+/* «Disponibles en Amazon» bajo la descripción de los 6 títulos */
+.lib-amazon__logo {
+  pointer-events: auto; /* .ico no recibe clics: aquí el logo es el enlace */
+  color: var(--navy);
+  transition: color 0.3s ease-out;
+}
+
+.lib-amazon:hover .lib-amazon__logo,
+.lib-amazon:focus-visible .lib-amazon__logo {
+  color: var(--gold);
+}
+
+.lib-amazon:focus-visible {
+  outline: none;
+}
+
+.lib-amazon:focus-visible .lib-amazon__logo {
+  outline: 2px solid var(--gold);
+  outline-offset: 8px;
+}
+
+/* Libros: precio de Amazon en USD (sin «Antes») y botón de compra directa */
+.book-usd {
+  position: absolute;
+  font-family: var(--mont);
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 42px;
+  color: var(--gold);
+  white-space: nowrap;
+}
+
+.book-usd.is-pending {
+  font-size: max(15px, var(--fsmin, 0px));
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--navy);
+}
+
+.book-buy {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  height: 52px;
+  padding: 0 22px;
+  border: 1px solid var(--gold);
+  color: var(--navy);
+  font-family: var(--mont);
+  font-size: max(12px, var(--fsmin, 0px));
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: background-color 0.3s ease-out, color 0.3s ease-out, border-color 0.3s ease-out;
+}
+
+.book-buy:hover,
+.book-buy:focus-visible {
+  border-color: var(--navy);
+  background: var(--navy);
+  color: var(--ivory);
+}
+
+.book-buy:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+}
+
+/* El logo cae con la sonrisa por debajo de la línea del texto */
+.book-buy__logo {
+  display: block;
+  width: 86px;
+  height: 26px;
+  translate: 0 4px;
+}
+
+.book-buy__logo svg {
+  display: block;
+  width: 100%;
+  height: 100%;
 }

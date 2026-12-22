@@ -7,18 +7,24 @@ import type { Box } from '../components/ui'
  * viewport 1256px desde x 331). Portadas 317×439 con sombra incluida.
  * `tx`: x de los textos respecto a la portada.
  * `amazon`: página de compra de la edición física (no Kindle ni audiolibro).
+ * `usd`: precio de esa página de Amazon, en dólares. Sin él, la tarjeta dice
+ * «Precio en Amazon» en vez de inventar un monto. `price` (soles) queda solo
+ * para los packs.
  */
 export type EditorialPrice = { promo: number; normal: number }
 
-export const BOOKS: { title: string; img: string; x: number; w: number; tx: number; price?: EditorialPrice; amazon: string }[] = [
-  { title: 'EL PODER DE LA ORATORIA E\nIMAGEN POLÍTICA', img: asset('libro-01.webp'), x: 1, w: 317, tx: 12, price: { promo: 120, normal: 140 }, amazon: 'https://www.amazon.com/dp/6124885069' },
-  { title: 'LAWFARE GUERRA JURÍDICA EN LA POLÍTICA', img: asset('libro-02.webp'), x: 457, w: 316, tx: 13, price: { promo: 90, normal: 120 }, amazon: 'https://www.amazon.com/dp/612488500X' },
-  { title: 'GUERRA ELECTORAL-EL PODER EN LAS SOMBRAS', img: asset('libro-03.webp'), x: 899, w: 316, tx: 13, price: { promo: 100, normal: 120 }, amazon: 'https://www.amazon.com/dp/6124885018' },
-  { title: 'MANUAL DEL CONSULTOR\nPOLÍTICO', img: asset('libro-04.webp'), x: 1341, w: 315, tx: 13, price: { promo: 100, normal: 120 }, amazon: 'https://www.amazon.com/dp/6124807521' },
-  { title: 'MÁQUINA\nELECTORAL', img: asset('libro-05.webp'), x: 1797, w: 316, tx: 15, amazon: 'https://www.amazon.com/dp/6124807556' },
-  { title: 'MANUAL DE OPERACIONES\nPSICOLÓGICAS Y PSICOSOCIALES', img: asset('libro-06.webp'), x: 2239, w: 315, tx: 17, amazon: 'https://www.amazon.com/dp/6124885026' },
-  { title: 'WAR ROOM EN CAMPAÑAS\nELECTORALES', img: asset('libro-07.webp'), x: 2679.6, w: 316.5, tx: 22.4, price: { promo: 90, normal: 120 }, amazon: 'https://www.amazon.com/dp/6124807564' },
-  { title: 'MANUAL DE INTELIGENCIA Y\nCONTRA INTELIGENCIA', img: asset('libro-08.webp'), x: 3122.2, w: 316.5, tx: 21.8, price: { promo: 120, normal: 140 }, amazon: 'https://www.amazon.com/dp/6124885050' },
+/** Precio entero, redondeado al más cercano: US$35.19 → «US$35», US$21.85 → «US$22» */
+export const formatUsd = (n: number) => `US$${Math.round(n)}`
+
+export const BOOKS: { title: string; img: string; x: number; w: number; tx: number; price?: EditorialPrice; usd?: number; amazon: string }[] = [
+  { title: 'EL PODER DE LA ORATORIA E\nIMAGEN POLÍTICA', img: asset('libro-01.webp'), x: 1, w: 317, tx: 12, price: { promo: 120, normal: 140 }, usd: 35.19, amazon: 'https://www.amazon.com/dp/6124885069' },
+  { title: 'LAWFARE GUERRA JURÍDICA EN LA POLÍTICA', img: asset('libro-02.webp'), x: 457, w: 316, tx: 13, price: { promo: 90, normal: 120 }, usd: 21.85, amazon: 'https://www.amazon.com/dp/612488500X' },
+  { title: 'GUERRA ELECTORAL-EL PODER EN LAS SOMBRAS', img: asset('libro-03.webp'), x: 899, w: 316, tx: 13, price: { promo: 100, normal: 120 }, usd: 25.96, amazon: 'https://www.amazon.com/dp/6124885018' },
+  { title: 'MANUAL DEL CONSULTOR\nPOLÍTICO', img: asset('libro-04.webp'), x: 1341, w: 315, tx: 13, price: { promo: 100, normal: 120 }, usd: 22.83, amazon: 'https://www.amazon.com/dp/6124807521' },
+  { title: 'MÁQUINA\nELECTORAL', img: asset('libro-05.webp'), x: 1797, w: 316, tx: 15, usd: 26.62, amazon: 'https://www.amazon.com/dp/6124807556' },
+  { title: 'MANUAL DE OPERACIONES\nPSICOLÓGICAS Y PSICOSOCIALES', img: asset('libro-06.webp'), x: 2239, w: 315, tx: 17, usd: 25.96, amazon: 'https://www.amazon.com/dp/6124885026' },
+  { title: 'WAR ROOM EN CAMPAÑAS\nELECTORALES', img: asset('libro-07.webp'), x: 2679.6, w: 316.5, tx: 22.4, price: { promo: 90, normal: 120 }, usd: 21.89, amazon: 'https://www.amazon.com/dp/6124807564' },
+  { title: 'MANUAL DE INTELIGENCIA Y\nCONTRA INTELIGENCIA', img: asset('libro-08.webp'), x: 3122.2, w: 316.5, tx: 21.8, price: { promo: 120, normal: 140 }, usd: 35.07, amazon: 'https://www.amazon.com/dp/6124885050' },
 ]
 export const VISIBLE = 3
 /** Página con todos los libros que se compran en Amazon (desde el logo de los packs). */

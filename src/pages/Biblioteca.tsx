@@ -9,11 +9,11 @@ import nextSvg from '../assets/icons/carousel-next.svg?raw'
 import whatsapp from '../assets/icons/whatsapp.svg?raw'
 import download from '../assets/icons/btn-download.svg?raw'
 import amazon from '../assets/icons/amazon.svg?raw'
-import { Btn, HLine, Icon, MiniLink, TextIcon, Txt } from '../components/ui'
+import { Btn, HLine, Icon, TextIcon, Txt } from '../components/ui'
 import type { Box } from '../components/ui'
 import { FinalCta, OtherPieces } from '../components/sections'
 import { SHOW_CATALOG, WHATSAPP_URL } from '../data/contacto'
-import { AMAZON_PAGE, BOOKS, COLLECTION_PRICE, PACKS, PACK_BOOKS, SHOW_PACKS, VISIBLE } from '../data/biblioteca'
+import { AMAZON_PAGE, BOOKS, COLLECTION_PRICE, PACKS, PACK_BOOKS, SHOW_PACKS, VISIBLE, formatUsd } from '../data/biblioteca'
 import type { EditorialPrice } from '../data/biblioteca'
 import './Biblioteca.css'
 
@@ -146,7 +146,8 @@ export function Biblioteca() {
       </section>
 
       {/* ── 6 títulos ────────────────────────────────────────── */}
-      <section className="sec" style={{ height: 1152, background: 'var(--ivory)' }}>
+      {/* 1152 del XD + 40 de aire bajo el logo de Amazon + 60 bajo el botón de compra */}
+      <section className="sec" style={{ height: 1252, background: 'var(--ivory)' }}>
         <Txt x={200} y={119} w={600} s={18} lh={22} ls={140} up c="var(--navy)">Biblioteca Goberna</Txt>
         <Txt x={200} y={265} f="p" w={500} s={64} lh={71} c="var(--navy)" as="h2" className="tw-title">
           <span className="it gold"><TW text={'6 Títulos.\n'} /></span>
@@ -156,8 +157,13 @@ export function Biblioteca() {
           Cada publicación aborda, desde una mirada rigurosa y práctica, los desafíos contemporáneos del poder, la
           política y la toma decisiones.
         </Txt>
+        {/* Amazon, donde se venden los libros: protagonista bajo la descripción */}
+        <a href={AMAZON_PAGE} className="lib-amazon" aria-label="Ver los libros de la Biblioteca Goberna en Amazon">
+          <Txt x={1206} y={352} s={14} lh={18} ls={140} up c="var(--gold)" as="span">Disponibles en</Txt>
+          <Icon svg={amazon} box={[1206, 366, 230, 69.2]} className="lib-amazon__logo" />
+        </a>
 
-        <div className="books" style={{ left: 331, top: 452 }}>
+        <div className="books" style={{ left: 331, top: 492 }}>
           <div className="books__track" style={{ translate: `${-(BOOKS[start].x - BOOKS[0].x)}px 0` }}>
             {BOOKS.map((b, i) => (
               <article key={b.img} className="book" style={{ left: b.x }}>
@@ -171,17 +177,23 @@ export function Biblioteca() {
                   <Txt x={b.tx} y={484} w={600} s={i === 6 ? 15 : 16} lh={19} ls={140} c="var(--gold)">{String(i + 1).padStart(2, '0')}</Txt>
                   <Txt x={b.tx} y={505} w={600} s={17} lh={28} ls={140} c="var(--navy)" width={i === 5 ? 364 : 345} as="h3">{b.title}</Txt>
                 </a>
-                <BookPrice price={b.price} x={b.tx} y={602} />
-                <MiniLink
-                  x={b.tx} y={654} big href={b.amazon} external
-                  label={`Ver ${b.title.replace('\n', ' ')} en Amazon (se abre en una pestaña nueva)`}
-                >Ver edición</MiniLink>
+                {/* Precio de Amazon en dólares y compra directa de ese libro */}
+                <p className={`book-usd${b.usd ? '' : ' is-pending'}`} style={{ left: b.tx, top: 586 }}>
+                  {b.usd ? formatUsd(b.usd) : 'Precio en Amazon'}
+                </p>
+                <a
+                  className="book-buy" href={b.amazon} target="_blank" rel="noopener noreferrer" style={{ left: b.tx, top: 636 }}
+                  aria-label={`Comprar ${b.title.replace('\n', ' ')} en Amazon (se abre en una pestaña nueva)`}
+                >
+                  Comprar en
+                  <span className="book-buy__logo" aria-hidden dangerouslySetInnerHTML={{ __html: amazon }} />
+                </a>
               </article>
             ))}
           </div>
         </div>
-        <button type="button" className="books__nav" style={{ left: 198.5, top: 708.5 }} onClick={() => go(-1)} disabled={start === 0} aria-label="Anterior" dangerouslySetInnerHTML={{ __html: prevSvg }} />
-        <button type="button" className="books__nav is-next" style={{ left: 1664, top: 710 }} onClick={() => go(1)} disabled={start === max} aria-label="Siguiente" dangerouslySetInnerHTML={{ __html: nextSvg }} />
+        <button type="button" className="books__nav" style={{ left: 198.5, top: 748.5 }} onClick={() => go(-1)} disabled={start === 0} aria-label="Anterior" dangerouslySetInnerHTML={{ __html: prevSvg }} />
+        <button type="button" className="books__nav is-next" style={{ left: 1664, top: 750 }} onClick={() => go(1)} disabled={start === max} aria-label="Siguiente" dangerouslySetInnerHTML={{ __html: nextSvg }} />
       </section>
 
       {/* ── Construye tu biblioteca (packs) ──────────────────── */}

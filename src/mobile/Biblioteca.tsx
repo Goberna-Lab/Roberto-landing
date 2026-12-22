@@ -6,7 +6,7 @@ import nextSvg from '../assets/icons/carousel-next.svg?raw'
 import whatsapp from '../assets/icons/whatsapp.svg?raw'
 import download from '../assets/icons/btn-download.svg?raw'
 import amazon from '../assets/icons/amazon.svg?raw'
-import { AMAZON_PAGE, BOOKS, COLLECTION_PRICE, PACKS, PACK_BOOKS, SHOW_PACKS } from '../data/biblioteca'
+import { AMAZON_PAGE, BOOKS, COLLECTION_PRICE, PACKS, PACK_BOOKS, SHOW_PACKS, formatUsd } from '../data/biblioteca'
 import { SHOW_CATALOG, WHATSAPP_URL, mailto } from '../data/contacto'
 import { TW } from '../components/typewriter'
 import { Button, CategoryHero, FinalCta, Kicker, OtherPieces, Price, Rule, Shine, Svg, Title } from './ui'
@@ -97,11 +97,15 @@ function Books() {
                 <p className="m-book__n">{String(i + 1).padStart(2, '0')}</p>
                 <h3 className="m-book__title">{title}</h3>
               </a>
-              <Price price={b.price} />
+              {/* Precio de Amazon en dólares y compra directa de ese libro */}
+              <p className={`m-usd${b.usd ? '' : ' is-pending'}`}>{b.usd ? formatUsd(b.usd) : 'Precio en Amazon'}</p>
               <a
-                className="m-book__more" href={b.amazon} target="_blank" rel="noopener noreferrer" onClick={onBookClick}
-                aria-label={`Ver ${title} en Amazon (se abre en una pestaña nueva)`}
-              >Ver edición</a>
+                className="m-book__buy" href={b.amazon} target="_blank" rel="noopener noreferrer" onClick={onBookClick}
+                aria-label={`Comprar ${title} en Amazon (se abre en una pestaña nueva)`}
+              >
+                Comprar en
+                <Svg svg={amazon} className="m-book__buy-logo" />
+              </a>
             </li>
           )
         })}
@@ -250,6 +254,11 @@ export function Biblioteca() {
           Cada publicación aborda, desde una mirada rigurosa y práctica, los desafíos contemporáneos del poder, la
           política y la toma decisiones.
         </p>
+        {/* Amazon, donde se venden los libros: protagonista bajo la descripción */}
+        <a className="m-lib__amazon" href={AMAZON_PAGE} aria-label="Ver los libros de la Biblioteca Goberna en Amazon" data-reveal>
+          <span>Disponibles en</span>
+          <Svg svg={amazon} className="m-lib__amazon-logo" />
+        </a>
       </section>
       <Books />
 

@@ -8,6 +8,28 @@
   display: block;
 }
 
+/* «Disponibles en Amazon» bajo la descripción de los 6 títulos */
+.m-lib__amazon {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 24px;
+  padding: 4px 0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.m-lib__amazon-logo {
+  display: block;
+  width: 170px;
+  height: 51px;
+  color: var(--navy);
+}
+
 /* ── Carrusel táctil de libros (scroll nativo con snap) ──────────────── */
 .m-books {
   padding: 32px 0 72px;
@@ -90,6 +112,48 @@
   text-decoration: underline;
   text-underline-offset: 6px;
   text-decoration-thickness: 1px;
+}
+
+/* Precio de Amazon en USD (sin «Antes») y botón de compra directa */
+.m-usd {
+  margin-top: 14px;
+  font: 600 24px/1 var(--mont);
+  color: var(--gold);
+}
+
+.m-usd.is-pending {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--navy);
+}
+
+.m-book__buy {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  margin-top: 14px;
+  padding: 0 18px;
+  border: 1px solid var(--gold);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--navy);
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.25s ease-out, color 0.25s ease-out;
+}
+
+.m-book__buy:active {
+  background: var(--navy);
+  color: var(--ivory);
+}
+
+.m-book__buy-logo {
+  width: 72px;
+  height: 22px;
+  translate: 0 3px;
 }
 
 @media (max-width: 639.98px) {
