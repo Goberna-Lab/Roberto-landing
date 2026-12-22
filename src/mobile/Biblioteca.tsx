@@ -6,7 +6,7 @@ import nextSvg from '../assets/icons/carousel-next.svg?raw'
 import whatsapp from '../assets/icons/whatsapp.svg?raw'
 import download from '../assets/icons/btn-download.svg?raw'
 import amazon from '../assets/icons/amazon.svg?raw'
-import { AMAZON_PAGE, BOOKS, COLLECTION_PRICE, PACKS, PACK_BOOKS } from '../data/biblioteca'
+import { AMAZON_PAGE, BOOKS, COLLECTION_PRICE, PACKS, PACK_BOOKS, SHOW_PACKS } from '../data/biblioteca'
 import { SHOW_CATALOG, WHATSAPP_URL, mailto } from '../data/contacto'
 import { TW } from '../components/typewriter'
 import { Button, CategoryHero, FinalCta, Kicker, OtherPieces, Price, Rule, Shine, Svg, Title } from './ui'
@@ -119,9 +119,6 @@ function Books() {
         <button type="button" onClick={() => go(at + 1)} disabled={at === BOOKS.length - 1} aria-label="Título siguiente">
           <Svg svg={nextSvg} />
         </button>
-      </div>
-      <div className="m-books__amazon m-wrap">
-        <Button href={AMAZON_PAGE}>Ver libros en Amazon</Button>
       </div>
     </div>
   )
@@ -256,10 +253,11 @@ export function Biblioteca() {
       </section>
       <Books />
 
-      <Packs />
+      {SHOW_PACKS && <Packs />}
 
       {/* ── Edición exclusiva ────────────────────────────────── */}
-      <section className="m-excl">
+      {/* Sin packs, el menú «Ediciones de colección» (#/biblioteca/ediciones) llega aquí */}
+      <section id={SHOW_PACKS ? undefined : 'ediciones'} className="m-excl">
         <div className="m-excl__bg" aria-hidden>
           <img src={asset('exclusiva-fondo.webp')} alt="" loading="lazy" decoding="async" />
         </div>

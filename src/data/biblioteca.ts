@@ -21,8 +21,15 @@ export const BOOKS: { title: string; img: string; x: number; w: number; tx: numb
   { title: 'MANUAL DE INTELIGENCIA Y\nCONTRA INTELIGENCIA', img: asset('libro-08.webp'), x: 3122.2, w: 316.5, tx: 21.8, price: { promo: 120, normal: 140 }, amazon: 'https://www.amazon.com/dp/6124885050' },
 ]
 export const VISIBLE = 3
-/** Página con todos los libros que se compran en Amazon (botón bajo el carrusel). */
+/** Página con todos los libros que se compran en Amazon (desde el logo de los packs). */
 export const AMAZON_PAGE = '#/amazon'
+
+/**
+ * Sección de packs («Construye tu Biblioteca Goberna») oculta en escritorio y
+ * móvil (pedido del 22-dic-2026). Mientras esté oculta, el menú «Ediciones de
+ * colección» lleva a la Edición exclusiva. Para volver a mostrarla: `true`.
+ */
+export const SHOW_PACKS = false
 export const COLLECTION_PRICE: EditorialPrice = { promo: 450, normal: 670 }
 
 /*

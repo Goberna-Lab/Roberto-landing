@@ -13,7 +13,7 @@ import { Btn, HLine, Icon, MiniLink, TextIcon, Txt } from '../components/ui'
 import type { Box } from '../components/ui'
 import { FinalCta, OtherPieces } from '../components/sections'
 import { SHOW_CATALOG, WHATSAPP_URL } from '../data/contacto'
-import { AMAZON_PAGE, BOOKS, COLLECTION_PRICE, PACKS, PACK_BOOKS, VISIBLE } from '../data/biblioteca'
+import { AMAZON_PAGE, BOOKS, COLLECTION_PRICE, PACKS, PACK_BOOKS, SHOW_PACKS, VISIBLE } from '../data/biblioteca'
 import type { EditorialPrice } from '../data/biblioteca'
 import './Biblioteca.css'
 
@@ -89,7 +89,8 @@ export function Biblioteca() {
     () => {
       const mm = gsap.matchMedia()
       mm.add('(prefers-reduced-motion: no-preference)', () => {
-        const wrap = packsWrap.current!
+        const wrap = packsWrap.current
+        if (!wrap) return // packs ocultos (SHOW_PACKS)
         const zoom = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--z')) || 1
         // En pantallas más bajas que la ventana se fija un poco más arriba
         // (sin esconder el título bajo la cabecera)
@@ -145,8 +146,7 @@ export function Biblioteca() {
       </section>
 
       {/* ── 6 títulos ────────────────────────────────────────── */}
-      {/* 1152 del XD + el botón de Amazon bajo el carrusel */}
-      <section className="sec" style={{ height: 1330, background: 'var(--ivory)' }}>
+      <section className="sec" style={{ height: 1152, background: 'var(--ivory)' }}>
         <Txt x={200} y={119} w={600} s={18} lh={22} ls={140} up c="var(--navy)">Biblioteca Goberna</Txt>
         <Txt x={200} y={265} f="p" w={500} s={64} lh={71} c="var(--navy)" as="h2" className="tw-title">
           <span className="it gold"><TW text={'6 Títulos.\n'} /></span>
@@ -182,11 +182,10 @@ export function Biblioteca() {
         </div>
         <button type="button" className="books__nav" style={{ left: 198.5, top: 708.5 }} onClick={() => go(-1)} disabled={start === 0} aria-label="Anterior" dangerouslySetInnerHTML={{ __html: prevSvg }} />
         <button type="button" className="books__nav is-next" style={{ left: 1664, top: 710 }} onClick={() => go(1)} disabled={start === max} aria-label="Siguiente" dangerouslySetInnerHTML={{ __html: nextSvg }} />
-        {/* Centrado bajo el carrusel (viewport de 331 a 1587) */}
-        <Btn x={784} y={1178} variant="solid" href={AMAZON_PAGE} label="Ver libros en Amazon" />
       </section>
 
       {/* ── Construye tu biblioteca (packs) ──────────────────── */}
+      {SHOW_PACKS && (
       <div ref={packsWrap} id="ediciones" className="packs-scroll" style={{ height: PACKS_H }}>
         <section className="sec packs">
           <div className="packs__bg">
@@ -268,9 +267,11 @@ export function Biblioteca() {
           )}
         </section>
       </div>
+      )}
 
       {/* ── Edición exclusiva ────────────────────────────────── */}
-      <section className="sec" style={{ height: 750 }}>
+      {/* Sin packs, el menú «Ediciones de colección» (#/biblioteca/ediciones) llega aquí */}
+      <section id={SHOW_PACKS ? undefined : 'ediciones'} className="sec" style={{ height: 750 }}>
         {/* Escena con zoom al entrar (fondo y estuche juntos) */}
         <div className="abs zoom-bg" style={{ inset: 0 }}>
           {/* Fondo 55px más arriba que en el XD (top -148): así el piso queda bajo el estuche y no flota */}
