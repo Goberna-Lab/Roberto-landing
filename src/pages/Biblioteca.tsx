@@ -12,7 +12,7 @@ import amazon from '../assets/icons/amazon.svg?raw'
 import { Btn, HLine, Icon, MiniLink, TextIcon, Txt } from '../components/ui'
 import type { Box } from '../components/ui'
 import { FinalCta, OtherPieces } from '../components/sections'
-import { SHOW_CATALOG } from '../data/contacto'
+import { SHOW_CATALOG, WHATSAPP_URL } from '../data/contacto'
 import { AMAZON_PAGE, BOOKS, COLLECTION_PRICE, PACKS, PACK_BOOKS, VISIBLE } from '../data/biblioteca'
 import type { EditorialPrice } from '../data/biblioteca'
 import './Biblioteca.css'
@@ -66,6 +66,16 @@ const CENTERS = PACKS.map((p) => (p.band[0] + p.band[1]) / 2)
 /** Recorrido de la lista: del pack 01 al 07 centrados en el círculo del medio */
 const SHIFT_FROM = CENTERS[0] - MID
 const SHIFT_TO = CENTERS[CENTERS.length - 1] - MID
+
+/** «Hablar con un asesor»: icono y texto abren el WhatsApp de ventas (y = borde superior del icono). */
+function AsesorLink({ y }: { y: number }) {
+  return (
+    <a className="asesor-link" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" aria-label="Hablar con un asesor por WhatsApp (se abre en una pestaña nueva)">
+      <Icon svg={whatsapp} box={[201, y, 24, 24]} className="packs__wa" />
+      <Txt x={232} y={y + 16} s={13} lh={16} ls={60} up c="var(--cream)" as="span">Hablar con un asesor</Txt>
+    </a>
+  )
+}
 
 export function Biblioteca() {
   const [start, setStart] = useState(0)
@@ -229,8 +239,7 @@ export function Biblioteca() {
             x={200} y={593.6} variant="solid" href="#contacto" label="Consultar este pack"
             size={{ w: 395, h: 56, textX: 85.6, baseY: 33, ico: [292.8, 19.9, 18.7, 15.7] }}
           />
-          <Icon svg={whatsapp} box={[201, 674.2, 24, 24]} className="packs__wa" />
-          <Txt x={232} y={690.2} s={13} lh={16} ls={60} up c="var(--cream)">Hablar con un asesor</Txt>
+          <AsesorLink y={674.2} />
           <HLine x={200.5} y={713.8} w={395} c="var(--line-dark)" />
           {SHOW_CATALOG ? (
             <>
@@ -280,8 +289,7 @@ export function Biblioteca() {
           x={200} y={489.6} variant="solid" href="#contacto" label="Consultar este pack"
           size={{ w: 395, h: 56, textX: 85.6, baseY: 33, ico: [292.8, 19.9, 18.7, 15.7] }}
         />
-        <Icon svg={whatsapp} box={[201, 570.2, 24, 24]} className="packs__wa" />
-        <Txt x={232} y={586.2} s={13} lh={16} ls={60} up c="var(--cream)">Hablar con un asesor</Txt>
+        <AsesorLink y={570.2} />
       </section>
 
       <OtherPieces height={378} cardsTop={80} />

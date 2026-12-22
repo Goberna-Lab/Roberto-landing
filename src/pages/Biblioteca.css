@@ -201,6 +201,29 @@
   color: rgb(160 124 72);
 }
 
+/* «Hablar con un asesor» abre WhatsApp: icono y texto son el enlace */
+.asesor-link .ico {
+  pointer-events: auto;
+}
+
+.asesor-link .t {
+  transition: color 0.25s ease-out;
+}
+
+.asesor-link:hover .t,
+.asesor-link:focus-visible .t {
+  color: var(--gold) !important;
+}
+
+.asesor-link:focus-visible {
+  outline: none;
+}
+
+.asesor-link:focus-visible .t {
+  outline: 2px solid var(--gold);
+  outline-offset: 6px;
+}
+
 .packs__pdf .ico {
   color: var(--cream);
 }

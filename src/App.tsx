@@ -8,6 +8,7 @@ import { Biblioteca } from './pages/Biblioteca'
 import { Pines } from './pages/Pines'
 import { Amazon } from './pages/Amazon'
 import { MobileApp } from './mobile/MobileApp'
+import { WhatsAppFloat } from './components/WhatsAppFloat'
 import { useMobile } from './viewport'
 import type { Page } from './routes'
 
@@ -75,7 +76,12 @@ function App() {
 
   // < 1024 px: composición mobile propia; desde 1024 px, el diseño del XD
   const mobile = useMobile()
-  return mobile ? <MobileApp page={route.page} selected={selected} /> : <DesktopApp page={route.page} selected={selected} />
+  return (
+    <>
+      {mobile ? <MobileApp page={route.page} selected={selected} /> : <DesktopApp page={route.page} selected={selected} />}
+      <WhatsAppFloat />
+    </>
+  )
 }
 
 /** Versión de escritorio: lienzo de 1920 px del XD, escalado en laptop (viewport.ts). */

@@ -7,7 +7,7 @@ import whatsapp from '../assets/icons/whatsapp.svg?raw'
 import download from '../assets/icons/btn-download.svg?raw'
 import amazon from '../assets/icons/amazon.svg?raw'
 import { AMAZON_PAGE, BOOKS, COLLECTION_PRICE, PACKS, PACK_BOOKS } from '../data/biblioteca'
-import { SHOW_CATALOG, mailto } from '../data/contacto'
+import { SHOW_CATALOG, WHATSAPP_URL, mailto } from '../data/contacto'
 import { TW } from '../components/typewriter'
 import { Button, CategoryHero, FinalCta, Kicker, OtherPieces, Price, Rule, Shine, Svg, Title } from './ui'
 import { flat } from './text'
@@ -219,7 +219,7 @@ function Packs() {
         </div>
 
         <div className="m-packs__links">
-          <a href="#contacto">
+          <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
             <Svg svg={whatsapp} className="m-packs__wa" />
             Hablar con un asesor
           </a>
@@ -281,7 +281,7 @@ export function Biblioteca() {
           <Price price={COLLECTION_PRICE} label="6 obras" dark />
           <p className="m-excl__note">Precio de los libros; estuche a consultar.</p>
           <Button href={mailto('Consulta — Edición exclusiva Goberna (06 obras)')}>Consultar este pack</Button>
-          <a className="m-excl__wa" href="#contacto">
+          <a className="m-excl__wa" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
             <Svg svg={whatsapp} className="m-packs__wa" />
             Hablar con un asesor
           </a>
