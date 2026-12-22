@@ -12,6 +12,7 @@ import amazon from '../assets/icons/amazon.svg?raw'
 import { Btn, HLine, Icon, MiniLink, TextIcon, Txt } from '../components/ui'
 import type { Box } from '../components/ui'
 import { FinalCta, OtherPieces } from '../components/sections'
+import { SHOW_CATALOG } from '../data/contacto'
 import { AMAZON_PAGE, BOOKS, COLLECTION_PRICE, PACKS, PACK_BOOKS, VISIBLE } from '../data/biblioteca'
 import type { EditorialPrice } from '../data/biblioteca'
 import './Biblioteca.css'
@@ -231,16 +232,31 @@ export function Biblioteca() {
           <Icon svg={whatsapp} box={[201, 674.2, 24, 24]} className="packs__wa" />
           <Txt x={232} y={690.2} s={13} lh={16} ls={60} up c="var(--cream)">Hablar con un asesor</Txt>
           <HLine x={200.5} y={713.8} w={395} c="var(--line-dark)" />
-          {/* Icono en línea con el texto: en laptop el texto crece y el icono se corre */}
-          <a href="#contacto" className="packs__pdf">
-            <Txt x={200} y={747.8} s={13} lh={16} ls={60} up c="var(--cream)" as="span">
-              <TextIcon text="Descargar catálogo PDF" minW={219} svg={download} w={16} h={16} dy={-14} className="packs__pdf-ico" />
-            </Txt>
-          </a>
-          <Txt x={200} y={916.4} s={12} lh={15} ls={60} up c="var(--cream)" className="packs__store">
-            {'Nuestra colección editorial,\ndisponible en:'}
-          </Txt>
-          <Icon svg={amazon} box={[200, 944.4, 132.2, 39.8]} className="packs__amazon" />
+          {SHOW_CATALOG ? (
+            <>
+              {/* Icono en línea con el texto: en laptop el texto crece y el icono se corre */}
+              <a href="#contacto" className="packs__pdf">
+                <Txt x={200} y={747.8} s={13} lh={16} ls={60} up c="var(--cream)" as="span">
+                  <TextIcon text="Descargar catálogo PDF" minW={219} svg={download} w={16} h={16} dy={-14} className="packs__pdf-ico" />
+                </Txt>
+              </a>
+              <Txt x={200} y={916.4} s={12} lh={15} ls={60} up c="var(--cream)" className="packs__store">
+                {'Nuestra colección editorial,\ndisponible en:'}
+              </Txt>
+              <Icon svg={amazon} box={[200, 944.4, 132.2, 39.8]} className="packs__amazon" />
+            </>
+          ) : (
+            // Sin el catálogo, la leyenda ocupa su lugar bajo «Hablar con un asesor»,
+            // más grande y con el logo de Amazon enlazado a la página de los libros
+            <>
+              <Txt x={200} y={755} s={14} lh={22} ls={60} up c="var(--cream)" width={395} className="packs__where">
+                {'Disponible en físico en las\nsucursales de Goberna y en:'}
+              </Txt>
+              <a href={AMAZON_PAGE} className="packs__amazon-link" aria-label="Ver los libros de la Biblioteca Goberna en Amazon">
+                <Icon svg={amazon} box={[200, 820, 172, 51.8]} className="packs__amazon is-big" />
+              </a>
+            </>
+          )}
         </section>
       </div>
 

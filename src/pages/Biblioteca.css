@@ -125,6 +125,13 @@
   position: absolute;
   inset: 0;
   translate: 0 var(--packs-shift, 0px);
+  /* Ocupa todo el ancho: sin esto tapaba los enlaces de la columna izquierda
+     (consultar, asesor, Amazon). Solo las franjas de cada pack reciben clics */
+  pointer-events: none;
+}
+
+.packs__pick {
+  pointer-events: auto;
 }
 
 /* Sin animaciones: la sección no se fija y muestra las 7 opciones */
@@ -207,6 +214,31 @@
 }
 
 .packs__store,
-.packs__amazon {
+.packs__amazon:not(.is-big) {
   translate: 0 calc(-1 * var(--store-up, 0px));
+}
+
+/* Sin catálogo PDF: la leyenda y el logo van arriba, a plena luz y enlazados */
+.packs__amazon-link {
+  cursor: pointer;
+}
+
+/* .ico no recibe clics en toda la web: aquí el logo es la superficie del enlace */
+.packs__amazon.is-big {
+  pointer-events: auto;
+  transition: color 0.3s ease-out;
+}
+
+.packs__amazon-link:hover .packs__amazon.is-big,
+.packs__amazon-link:focus-visible .packs__amazon.is-big {
+  color: var(--gold);
+}
+
+.packs__amazon-link:focus-visible {
+  outline: none;
+}
+
+.packs__amazon-link:focus-visible .packs__amazon.is-big {
+  outline: 2px solid var(--gold);
+  outline-offset: 6px;
 }

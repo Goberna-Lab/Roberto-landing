@@ -12,6 +12,7 @@ import { PieceShine } from '../components/PieceShine'
 import { useLaptop } from '../viewport'
 import { CRISTALES, DETAILS, MEDALS, PLACAS, SPECS } from '../data/medallas'
 import type { Detail, Piece } from '../data/medallas'
+import { SHOW_CATALOG } from '../data/contacto'
 import './Medallas.css'
 
 /* Columnas del grid: x del pedestal (476px de ancho) */
@@ -89,7 +90,7 @@ function MedalPanel({ m }: { m: Detail }) {
 
       {/* En laptop los botones del XD (9px) serían ilegibles: se usan los de tamaño normal */}
       <Btn x={430} y={laptop ? 367 : 381} variant="solid" small={!laptop} href="#contacto" />
-      <Btn x={laptop ? 804 : 681} y={laptop ? 367 : 381} variant="outline" small={!laptop} darkText href="#contacto" />
+      {SHOW_CATALOG && <Btn x={laptop ? 804 : 681} y={laptop ? 367 : 381} variant="outline" small={!laptop} darkText href="#contacto" />}
     </div>
   )
 }

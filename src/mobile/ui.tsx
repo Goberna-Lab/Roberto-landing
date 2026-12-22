@@ -7,7 +7,7 @@ import btnDownload from '../assets/icons/btn-download.svg?raw'
 import toTopArrow from '../assets/icons/to-top-arrow.svg?raw'
 import { TW } from '../components/typewriter'
 import { OTHERS } from '../data/colecciones'
-import { mailto } from '../data/contacto'
+import { SHOW_CATALOG, mailto } from '../data/contacto'
 import type { EditorialPrice } from '../data/biblioteca'
 import { flat } from './text'
 import { PieceShine } from '../components/PieceShine'
@@ -178,7 +178,7 @@ export function FinalCta() {
           </h2>
           <div className="m-final__btns" data-reveal>
             <Button href={mailto()}>Solicitar información</Button>
-            <Button href="#contacto" outline download>Descargar catálogo PDF</Button>
+            {SHOW_CATALOG && <Button href="#contacto" outline download>Descargar catálogo PDF</Button>}
           </div>
         </div>
       </section>

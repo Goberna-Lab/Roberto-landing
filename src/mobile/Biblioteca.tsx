@@ -7,7 +7,7 @@ import whatsapp from '../assets/icons/whatsapp.svg?raw'
 import download from '../assets/icons/btn-download.svg?raw'
 import amazon from '../assets/icons/amazon.svg?raw'
 import { AMAZON_PAGE, BOOKS, COLLECTION_PRICE, PACKS, PACK_BOOKS } from '../data/biblioteca'
-import { mailto } from '../data/contacto'
+import { SHOW_CATALOG, mailto } from '../data/contacto'
 import { TW } from '../components/typewriter'
 import { Button, CategoryHero, FinalCta, Kicker, OtherPieces, Price, Rule, Shine, Svg, Title } from './ui'
 import { flat } from './text'
@@ -223,14 +223,18 @@ function Packs() {
             <Svg svg={whatsapp} className="m-packs__wa" />
             Hablar con un asesor
           </a>
-          <a href="#contacto">
-            <Svg svg={download} className="m-packs__dl" />
-            Descargar catálogo PDF
-          </a>
+          {SHOW_CATALOG && (
+            <a href="#contacto">
+              <Svg svg={download} className="m-packs__dl" />
+              Descargar catálogo PDF
+            </a>
+          )}
         </div>
         <div className="m-packs__store">
-          <p>Nuestra colección editorial, disponible en:</p>
-          <Svg svg={amazon} className="m-packs__amazon" />
+          <p>Disponible en físico en las sucursales de Goberna y en:</p>
+          <a href={AMAZON_PAGE} className="m-packs__amazon-link" aria-label="Ver los libros de la Biblioteca Goberna en Amazon">
+            <Svg svg={amazon} className="m-packs__amazon" />
+          </a>
         </div>
       </div>
     </section>

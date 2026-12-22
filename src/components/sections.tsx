@@ -2,7 +2,7 @@ import toTopArrow from '../assets/icons/to-top-arrow.svg?raw'
 import { TW } from './typewriter'
 import { asset } from '../asset'
 import { Btn, HLine, Masked, MiniLink, Txt } from './ui'
-import { mailto } from '../data/contacto'
+import { SHOW_CATALOG, mailto } from '../data/contacto'
 import { OTHERS } from '../data/colecciones'
 import './sections.css'
 
@@ -35,7 +35,7 @@ export function FinalCta() {
           <TW text="Encuentra una pieza para reconocer lo construido." />
         </Txt>
         <Btn x={996} y={472} variant="solid" href={mailto()} />
-        <Btn x={1370} y={472} variant="outline" href="#contacto" />
+        {SHOW_CATALOG && <Btn x={1370} y={472} variant="outline" href="#contacto" />}
         {/* Sin barra de pie: la página termina con el banner; "volver arriba"
             queda a la misma distancia del borde inferior (104 − 20 = 84 px) */}
         <ToTop x={1836} y={750 - 84} filled />
