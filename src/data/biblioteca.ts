@@ -16,6 +16,12 @@ export type EditorialPrice = { promo: number; normal: number }
 /** Precio entero, redondeado al más cercano: US$35.19 → «US$35», US$21.85 → «US$22» */
 export const formatUsd = (n: number) => `US$${Math.round(n)}`
 
+/**
+ * Precio de cada libro oculto: la tarjeta deja solo «Comprar en amazon»
+ * (pedido del 22-dic-2026). Los `usd` se conservan; para volver a mostrarlos: `true`.
+ */
+export const SHOW_BOOK_PRICES = false
+
 export const BOOKS: { title: string; img: string; x: number; w: number; tx: number; price?: EditorialPrice; usd?: number; amazon: string }[] = [
   { title: 'EL PODER DE LA ORATORIA E\nIMAGEN POLÍTICA', img: asset('libro-01.webp'), x: 1, w: 317, tx: 12, price: { promo: 120, normal: 140 }, usd: 35.19, amazon: 'https://www.amazon.com/dp/6124885069' },
   { title: 'LAWFARE GUERRA JURÍDICA EN LA POLÍTICA', img: asset('libro-02.webp'), x: 457, w: 316, tx: 13, price: { promo: 90, normal: 120 }, usd: 21.85, amazon: 'https://www.amazon.com/dp/612488500X' },
@@ -27,8 +33,6 @@ export const BOOKS: { title: string; img: string; x: number; w: number; tx: numb
   { title: 'MANUAL DE INTELIGENCIA Y\nCONTRA INTELIGENCIA', img: asset('libro-08.webp'), x: 3122.2, w: 316.5, tx: 21.8, price: { promo: 120, normal: 140 }, usd: 35.07, amazon: 'https://www.amazon.com/dp/6124885050' },
 ]
 export const VISIBLE = 3
-/** Página con todos los libros que se compran en Amazon (desde el logo de los packs). */
-export const AMAZON_PAGE = '#/amazon'
 
 /**
  * Sección de packs («Construye tu Biblioteca Goberna») oculta en escritorio y

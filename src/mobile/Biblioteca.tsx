@@ -6,7 +6,7 @@ import nextSvg from '../assets/icons/carousel-next.svg?raw'
 import whatsapp from '../assets/icons/whatsapp.svg?raw'
 import download from '../assets/icons/btn-download.svg?raw'
 import amazon from '../assets/icons/amazon.svg?raw'
-import { AMAZON_PAGE, BOOKS, COLLECTION_PRICE, PACKS, PACK_BOOKS, SHOW_PACKS, formatUsd } from '../data/biblioteca'
+import { BOOKS, COLLECTION_PRICE, PACKS, PACK_BOOKS, SHOW_BOOK_PRICES, SHOW_PACKS, formatUsd } from '../data/biblioteca'
 import { SHOW_CATALOG, WHATSAPP_URL, mailto } from '../data/contacto'
 import { TW } from '../components/typewriter'
 import { Button, CategoryHero, FinalCta, Kicker, OtherPieces, Price, Rule, Shine, Svg, Title } from './ui'
@@ -97,8 +97,7 @@ function Books() {
                 <p className="m-book__n">{String(i + 1).padStart(2, '0')}</p>
                 <h3 className="m-book__title">{title}</h3>
               </a>
-              {/* Precio de Amazon en dólares y compra directa de ese libro */}
-              <p className={`m-usd${b.usd ? '' : ' is-pending'}`}>{b.usd ? formatUsd(b.usd) : 'Precio en Amazon'}</p>
+              {/* Compra directa de ese libro en Amazon y, debajo, su precio en dólares (oculto) */}
               <a
                 className="m-book__buy" href={b.amazon} target="_blank" rel="noopener noreferrer" onClick={onBookClick}
                 aria-label={`Comprar ${title} en Amazon (se abre en una pestaña nueva)`}
@@ -106,6 +105,7 @@ function Books() {
                 Comprar en
                 <Svg svg={amazon} className="m-book__buy-logo" />
               </a>
+              {SHOW_BOOK_PRICES && <p className={`m-usd${b.usd ? '' : ' is-pending'}`}>{b.usd ? formatUsd(b.usd) : 'Precio en Amazon'}</p>}
             </li>
           )
         })}
@@ -233,9 +233,7 @@ function Packs() {
         </div>
         <div className="m-packs__store">
           <p>Disponible en físico en las sucursales de Goberna y en:</p>
-          <a href={AMAZON_PAGE} className="m-packs__amazon-link" aria-label="Ver los libros de la Biblioteca Goberna en Amazon">
-            <Svg svg={amazon} className="m-packs__amazon" />
-          </a>
+          <Svg svg={amazon} className="m-packs__amazon" />
         </div>
       </div>
     </section>
@@ -254,11 +252,12 @@ export function Biblioteca() {
           Cada publicación aborda, desde una mirada rigurosa y práctica, los desafíos contemporáneos del poder, la
           política y la toma decisiones.
         </p>
-        {/* Amazon, donde se venden los libros: protagonista bajo la descripción */}
-        <a className="m-lib__amazon" href={AMAZON_PAGE} aria-label="Ver los libros de la Biblioteca Goberna en Amazon" data-reveal>
+        {/* Amazon, donde se venden los libros: protagonista bajo la descripción.
+            No es enlace: cada libro tiene su propio «Comprar en amazon» */}
+        <div className="m-lib__amazon" role="img" aria-label="Disponibles en Amazon" data-reveal>
           <span>Disponibles en</span>
           <Svg svg={amazon} className="m-lib__amazon-logo" />
-        </a>
+        </div>
       </section>
       <Books />
 

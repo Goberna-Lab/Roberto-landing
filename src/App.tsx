@@ -6,7 +6,6 @@ import { Home } from './pages/Home'
 import { Medallas } from './pages/Medallas'
 import { Biblioteca } from './pages/Biblioteca'
 import { Pines } from './pages/Pines'
-import { Amazon } from './pages/Amazon'
 import { MobileApp } from './mobile/MobileApp'
 import { WhatsAppFloat } from './components/WhatsAppFloat'
 import { useMobile } from './viewport'
@@ -17,7 +16,6 @@ const TITLES: Record<Page, string> = {
   medallas: 'Medallas, placas y reconocimientos · Goberna',
   pines: 'Pines y piezas de identidad · Goberna',
   biblioteca: 'Biblioteca Goberna · Libros y ediciones de colección',
-  amazon: 'Libros de la Biblioteca Goberna en Amazon · Goberna',
 }
 
 /* Rutas por hash (pantallas del XD):
@@ -25,11 +23,10 @@ const TITLES: Record<Page, string> = {
    #/medallas      → 2 · categoría medallas
    #/medallas/1    → 3 · medalla seleccionada (solo la 1.ª, como el XD)
    #/pines         → 5 · categoría pines
-   #/biblioteca    → 4 · biblioteca
-   #/amazon        → libros que se compran en Amazon (no está en el XD) */
+   #/biblioteca    → 4 · biblioteca */
 function parse(hash: string): { page: Page; section?: string } {
   const [, page = 'inicio', section] = hash.replace(/^#/, '').split('/')
-  const p = (['inicio', 'medallas', 'pines', 'biblioteca', 'amazon'] as const).find((x) => x === page) ?? 'inicio'
+  const p = (['inicio', 'medallas', 'pines', 'biblioteca'] as const).find((x) => x === page) ?? 'inicio'
   return { page: p, section }
 }
 
@@ -92,12 +89,11 @@ function DesktopApp({ page, selected }: { page: Page; selected?: number }) {
   // Fondos de los banners con parallax (se mueven más lento que la página)
   useParallax(pageRef, [page])
 
-  // La página de Amazon es parte de la Biblioteca: en el menú se marca «Conocer»
-  const active = page === 'inicio' ? undefined : `#/${page === 'amazon' ? 'biblioteca' : page}`
+  const active = page === 'inicio' ? undefined : `#/${page}`
   return (
     <div ref={pageRef} className="page">
       <Header opacity={page === 'inicio' ? 0.95 : 0.8} active={active} />
-      {page === 'medallas' ? <Medallas selected={selected} /> : page === 'pines' ? <Pines /> : page === 'biblioteca' ? <Biblioteca /> : page === 'amazon' ? <Amazon /> : <Home />}
+      {page === 'medallas' ? <Medallas selected={selected} /> : page === 'pines' ? <Pines /> : page === 'biblioteca' ? <Biblioteca /> : <Home />}
     </div>
   )
 }

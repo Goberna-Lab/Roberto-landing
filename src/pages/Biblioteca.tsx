@@ -13,7 +13,7 @@ import { Btn, HLine, Icon, TextIcon, Txt } from '../components/ui'
 import type { Box } from '../components/ui'
 import { FinalCta, OtherPieces } from '../components/sections'
 import { SHOW_CATALOG, WHATSAPP_URL } from '../data/contacto'
-import { AMAZON_PAGE, BOOKS, COLLECTION_PRICE, PACKS, PACK_BOOKS, SHOW_PACKS, VISIBLE, formatUsd } from '../data/biblioteca'
+import { BOOKS, COLLECTION_PRICE, PACKS, PACK_BOOKS, SHOW_BOOK_PRICES, SHOW_PACKS, VISIBLE, formatUsd } from '../data/biblioteca'
 import type { EditorialPrice } from '../data/biblioteca'
 import './Biblioteca.css'
 
@@ -146,8 +146,8 @@ export function Biblioteca() {
       </section>
 
       {/* ── 6 títulos ────────────────────────────────────────── */}
-      {/* 1152 del XD + 40 de aire bajo el logo de Amazon + 60 bajo el botón de compra */}
-      <section className="sec" style={{ height: 1252, background: 'var(--ivory)' }}>
+      {/* 1152 del XD + 40 de aire bajo el logo de Amazon (el carrusel baja 40) + aire bajo el botón de compra */}
+      <section className="sec" style={{ height: SHOW_BOOK_PRICES ? 1252 : 1212, background: 'var(--ivory)' }}>
         <Txt x={200} y={119} w={600} s={18} lh={22} ls={140} up c="var(--navy)">Biblioteca Goberna</Txt>
         <Txt x={200} y={265} f="p" w={500} s={64} lh={71} c="var(--navy)" as="h2" className="tw-title">
           <span className="it gold"><TW text={'6 Títulos.\n'} /></span>
@@ -157,11 +157,12 @@ export function Biblioteca() {
           Cada publicación aborda, desde una mirada rigurosa y práctica, los desafíos contemporáneos del poder, la
           política y la toma decisiones.
         </Txt>
-        {/* Amazon, donde se venden los libros: protagonista bajo la descripción */}
-        <a href={AMAZON_PAGE} className="lib-amazon" aria-label="Ver los libros de la Biblioteca Goberna en Amazon">
+        {/* Amazon, donde se venden los libros: protagonista bajo la descripción.
+            No es enlace: cada libro tiene su propio «Comprar en amazon» */}
+        <div className="lib-amazon" role="img" aria-label="Disponibles en Amazon">
           <Txt x={1206} y={352} s={14} lh={18} ls={140} up c="var(--gold)" as="span">Disponibles en</Txt>
           <Icon svg={amazon} box={[1206, 366, 230, 69.2]} className="lib-amazon__logo" />
-        </a>
+        </div>
 
         <div className="books" style={{ left: 331, top: 492 }}>
           <div className="books__track" style={{ translate: `${-(BOOKS[start].x - BOOKS[0].x)}px 0` }}>
@@ -177,17 +178,19 @@ export function Biblioteca() {
                   <Txt x={b.tx} y={484} w={600} s={i === 6 ? 15 : 16} lh={19} ls={140} c="var(--gold)">{String(i + 1).padStart(2, '0')}</Txt>
                   <Txt x={b.tx} y={505} w={600} s={17} lh={28} ls={140} c="var(--navy)" width={i === 5 ? 364 : 345} as="h3">{b.title}</Txt>
                 </a>
-                {/* Precio de Amazon en dólares y compra directa de ese libro */}
-                <p className={`book-usd${b.usd ? '' : ' is-pending'}`} style={{ left: b.tx, top: 586 }}>
-                  {b.usd ? formatUsd(b.usd) : 'Precio en Amazon'}
-                </p>
+                {/* Compra directa de ese libro en Amazon y, debajo, su precio en dólares (oculto) */}
                 <a
-                  className="book-buy" href={b.amazon} target="_blank" rel="noopener noreferrer" style={{ left: b.tx, top: 636 }}
+                  className="book-buy" href={b.amazon} target="_blank" rel="noopener noreferrer" style={{ left: b.tx, top: SHOW_BOOK_PRICES ? 582 : 596 }}
                   aria-label={`Comprar ${b.title.replace('\n', ' ')} en Amazon (se abre en una pestaña nueva)`}
                 >
                   Comprar en
                   <span className="book-buy__logo" aria-hidden dangerouslySetInnerHTML={{ __html: amazon }} />
                 </a>
+                {SHOW_BOOK_PRICES && (
+                  <p className={`book-usd${b.usd ? '' : ' is-pending'}`} style={{ left: b.tx, top: 648 }}>
+                    {b.usd ? formatUsd(b.usd) : 'Precio en Amazon'}
+                  </p>
+                )}
               </article>
             ))}
           </div>
@@ -272,9 +275,7 @@ export function Biblioteca() {
               <Txt x={200} y={755} s={14} lh={22} ls={60} up c="var(--cream)" width={395} className="packs__where">
                 {'Disponible en físico en las\nsucursales de Goberna y en:'}
               </Txt>
-              <a href={AMAZON_PAGE} className="packs__amazon-link" aria-label="Ver los libros de la Biblioteca Goberna en Amazon">
-                <Icon svg={amazon} box={[200, 820, 172, 51.8]} className="packs__amazon is-big" />
-              </a>
+              <Icon svg={amazon} box={[200, 820, 172, 51.8]} className="packs__amazon is-big" />
             </>
           )}
         </section>

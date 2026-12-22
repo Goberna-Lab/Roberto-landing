@@ -7,7 +7,6 @@ import { Home } from './Home'
 import { Medallas } from './Medallas'
 import { Pines } from './Pines'
 import { Biblioteca } from './Biblioteca'
-import { Amazon } from './Amazon'
 import './base.css'
 
 /**
@@ -24,9 +23,9 @@ export function MobileApp({ page, selected }: { page: Page; selected?: number })
 
   return (
     <div ref={root} className="m-app">
-      <Header page={page === 'amazon' ? 'biblioteca' : page} />
+      <Header page={page} />
       <main>
-        {page === 'medallas' ? <Medallas selected={selected} /> : page === 'pines' ? <Pines /> : page === 'biblioteca' ? <Biblioteca /> : page === 'amazon' ? <Amazon /> : <Home />}
+        {page === 'medallas' ? <Medallas selected={selected} /> : page === 'pines' ? <Pines /> : page === 'biblioteca' ? <Biblioteca /> : <Home />}
       </main>
     </div>
   )
