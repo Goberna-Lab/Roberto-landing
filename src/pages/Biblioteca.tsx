@@ -12,7 +12,7 @@ import amazon from '../assets/icons/amazon.svg?raw'
 import { Btn, HLine, Icon, MiniLink, TextIcon, Txt } from '../components/ui'
 import type { Box } from '../components/ui'
 import { FinalCta, OtherPieces } from '../components/sections'
-import { BOOKS, COLLECTION_PRICE, PACKS, PACK_BOOKS, VISIBLE } from '../data/biblioteca'
+import { AMAZON_PAGE, BOOKS, COLLECTION_PRICE, PACKS, PACK_BOOKS, VISIBLE } from '../data/biblioteca'
 import type { EditorialPrice } from '../data/biblioteca'
 import './Biblioteca.css'
 
@@ -134,7 +134,8 @@ export function Biblioteca() {
       </section>
 
       {/* ── 6 títulos ────────────────────────────────────────── */}
-      <section className="sec" style={{ height: 1152, background: 'var(--ivory)' }}>
+      {/* 1152 del XD + el botón de Amazon bajo el carrusel */}
+      <section className="sec" style={{ height: 1330, background: 'var(--ivory)' }}>
         <Txt x={200} y={119} w={600} s={18} lh={22} ls={140} up c="var(--navy)">Biblioteca Goberna</Txt>
         <Txt x={200} y={265} f="p" w={500} s={64} lh={71} c="var(--navy)" as="h2" className="tw-title">
           <span className="it gold"><TW text={'6 Títulos.\n'} /></span>
@@ -149,17 +150,29 @@ export function Biblioteca() {
           <div className="books__track" style={{ translate: `${-(BOOKS[start].x - BOOKS[0].x)}px 0` }}>
             {BOOKS.map((b, i) => (
               <article key={b.img} className="book" style={{ left: b.x }}>
-                <img className="abs" src={b.img} alt={b.title.replace('\n', ' ')} loading="lazy" style={{ left: 0, top: 0, width: b.w, height: 439 }} />
-                <Txt x={b.tx} y={484} w={600} s={i === 6 ? 15 : 16} lh={19} ls={140} c="var(--gold)">{String(i + 1).padStart(2, '0')}</Txt>
-                <Txt x={b.tx} y={505} w={600} s={17} lh={28} ls={140} c="var(--navy)" width={i === 5 ? 364 : 345} as="h3">{b.title}</Txt>
+                {/* Portada y título abren la edición física en Amazon; los hijos son absolutos
+                    respecto a .book, así que el enlace no mueve nada */}
+                <a
+                  className="book__link" href={b.amazon} target="_blank" rel="noopener noreferrer"
+                  aria-label={`Comprar ${b.title.replace('\n', ' ')} en Amazon (se abre en una pestaña nueva)`}
+                >
+                  <img className="abs" src={b.img} alt={b.title.replace('\n', ' ')} loading="lazy" style={{ left: 0, top: 0, width: b.w, height: 439 }} />
+                  <Txt x={b.tx} y={484} w={600} s={i === 6 ? 15 : 16} lh={19} ls={140} c="var(--gold)">{String(i + 1).padStart(2, '0')}</Txt>
+                  <Txt x={b.tx} y={505} w={600} s={17} lh={28} ls={140} c="var(--navy)" width={i === 5 ? 364 : 345} as="h3">{b.title}</Txt>
+                </a>
                 <BookPrice price={b.price} x={b.tx} y={602} />
-                <MiniLink x={b.tx} y={654} big href="#contacto">Ver edición</MiniLink>
+                <MiniLink
+                  x={b.tx} y={654} big href={b.amazon} external
+                  label={`Ver ${b.title.replace('\n', ' ')} en Amazon (se abre en una pestaña nueva)`}
+                >Ver edición</MiniLink>
               </article>
             ))}
           </div>
         </div>
         <button type="button" className="books__nav" style={{ left: 198.5, top: 708.5 }} onClick={() => go(-1)} disabled={start === 0} aria-label="Anterior" dangerouslySetInnerHTML={{ __html: prevSvg }} />
         <button type="button" className="books__nav is-next" style={{ left: 1664, top: 710 }} onClick={() => go(1)} disabled={start === max} aria-label="Siguiente" dangerouslySetInnerHTML={{ __html: nextSvg }} />
+        {/* Centrado bajo el carrusel (viewport de 331 a 1587) */}
+        <Btn x={784} y={1178} variant="solid" href={AMAZON_PAGE} label="Ver libros en Amazon" />
       </section>
 
       {/* ── Construye tu biblioteca (packs) ──────────────────── */}

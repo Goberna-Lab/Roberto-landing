@@ -168,12 +168,21 @@ export function TextIcon({
  * Enlace dorado pequeño (Componente 87). Hover: flecha +16px.
  * Variante 9px ("Descubrir la colección") y 13px ("Ver edición").
  */
-export function MiniLink({ x, y, big, href, children }: { x: number; y: number; big?: boolean; href: string; children: ReactNode }) {
+export function MiniLink({ x, y, big, href, external, label, children }: {
+  x: number; y: number; big?: boolean; href: string
+  /** abre en una pestaña nueva (p. ej. Amazon) */
+  external?: boolean
+  label?: string
+  children: ReactNode
+}) {
   const arrow = big
     ? <TextIcon text={children} minW={143.9} svg={arrowSm} w={13.2} h={11} rot dy={-8.9} className="mini-link__arrow" />
     : <TextIcon text={children} minW={163.2} svg={arrowSm} w={15} h={12.5} rot dy={-10} className="mini-link__arrow" />
   return (
-    <a href={href} className="mini-link" style={{ left: x, top: y }}>
+    <a
+      href={href} className="mini-link" style={{ left: x, top: y }} aria-label={label}
+      {...(external && { target: '_blank', rel: 'noopener noreferrer' })}
+    >
       {big ? (
         <Txt x={0} y={15} w={600} s={13} lh={16} ls={140} up as="span">{arrow}</Txt>
       ) : (

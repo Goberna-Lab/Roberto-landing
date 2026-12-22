@@ -1,12 +1,12 @@
 import { useRef, useState } from 'react'
-import type { KeyboardEvent, TouchEvent } from 'react'
+import type { KeyboardEvent, MouseEvent, PointerEvent, TouchEvent } from 'react'
 import { asset } from '../asset'
 import prevSvg from '../assets/icons/carousel-prev.svg?raw'
 import nextSvg from '../assets/icons/carousel-next.svg?raw'
 import whatsapp from '../assets/icons/whatsapp.svg?raw'
 import download from '../assets/icons/btn-download.svg?raw'
 import amazon from '../assets/icons/amazon.svg?raw'
-import { BOOKS, COLLECTION_PRICE, PACKS, PACK_BOOKS } from '../data/biblioteca'
+import { AMAZON_PAGE, BOOKS, COLLECTION_PRICE, PACKS, PACK_BOOKS } from '../data/biblioteca'
 import { mailto } from '../data/contacto'
 import { TW } from '../components/typewriter'
 import { Button, CategoryHero, FinalCta, Kicker, OtherPieces, Price, Rule, Shine, Svg, Title } from './ui'
@@ -34,6 +34,8 @@ const PACK_COVERS = PACKS.map((p) => {
 
 /** Distancia horizontal mínima (px) para cambiar de pack deslizando. */
 const SWIPE = 50
+/** Movimiento máximo (px) para que un toque sobre un libro cuente como toque y no como arrastre. */
+const TAP = 8
 
 function Books() {
   const track = useRef<HTMLOListElement>(null)
@@ -54,6 +56,20 @@ function Books() {
     if (e.key === 'ArrowRight') { e.preventDefault(); go(at + 1) }
     if (e.key === 'ArrowLeft') { e.preventDefault(); go(at - 1) }
   }
+  // Deslizar el carrusel no abre Amazon: solo un toque o clic limpio, sin
+  // movimiento del dedo ni del carrusel entre que se apoya y se suelta
+  const press = useRef<{ x: number; y: number; left: number } | null>(null)
+  const onPress = (e: PointerEvent) => {
+    press.current = { x: e.clientX, y: e.clientY, left: track.current?.scrollLeft ?? 0 }
+  }
+  const onBookClick = (e: MouseEvent) => {
+    const p = press.current
+    press.current = null
+    if (!p) return
+    const moved = Math.hypot(e.clientX - p.x, e.clientY - p.y) > TAP
+    const scrolled = Math.abs((track.current?.scrollLeft ?? 0) - p.left) > TAP
+    if (moved || scrolled) e.preventDefault()
+  }
 
   return (
     <div className="m-books">
@@ -63,20 +79,29 @@ function Books() {
         aria-label="Títulos de la Biblioteca Goberna"
         tabIndex={0}
         onKeyDown={onKey}
+        onPointerDown={onPress}
         onScroll={(e) => setAt(Math.round(e.currentTarget.scrollLeft / step()))}
       >
         {BOOKS.map((b, i) => {
           const title = flat(b.title)
           return (
             <li key={b.img} className={`m-book ${i === at ? 'is-active' : ''}`} aria-label={`${i + 1} de ${BOOKS.length}: ${title}`}>
-              <div className={`m-book__cover ${i === at ? 'is-live' : ''}`}>
-                <img src={b.img} alt={title} loading={i < 2 ? undefined : 'lazy'} decoding="async" width={720} height={999} />
-                <Shine src={b.img} />
-              </div>
-              <p className="m-book__n">{String(i + 1).padStart(2, '0')}</p>
-              <h3 className="m-book__title">{title}</h3>
+              <a
+                className="m-book__link" href={b.amazon} target="_blank" rel="noopener noreferrer" onClick={onBookClick}
+                aria-label={`Comprar ${title} en Amazon (se abre en una pestaña nueva)`}
+              >
+                <div className={`m-book__cover ${i === at ? 'is-live' : ''}`}>
+                  <img src={b.img} alt={title} loading={i < 2 ? undefined : 'lazy'} decoding="async" width={720} height={999} />
+                  <Shine src={b.img} />
+                </div>
+                <p className="m-book__n">{String(i + 1).padStart(2, '0')}</p>
+                <h3 className="m-book__title">{title}</h3>
+              </a>
               <Price price={b.price} />
-              <a className="m-book__more" href={mailto(`Consulta — ${title}`)}>Consultar edición</a>
+              <a
+                className="m-book__more" href={b.amazon} target="_blank" rel="noopener noreferrer" onClick={onBookClick}
+                aria-label={`Ver ${title} en Amazon (se abre en una pestaña nueva)`}
+              >Ver edición</a>
             </li>
           )
         })}
@@ -94,6 +119,9 @@ function Books() {
         <button type="button" onClick={() => go(at + 1)} disabled={at === BOOKS.length - 1} aria-label="Título siguiente">
           <Svg svg={nextSvg} />
         </button>
+      </div>
+      <div className="m-books__amazon m-wrap">
+        <Button href={AMAZON_PAGE}>Ver libros en Amazon</Button>
       </div>
     </div>
   )
