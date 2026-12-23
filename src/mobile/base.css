@@ -277,6 +277,15 @@
   font-size: 14px;
 }
 
+/* El mismo precio en otra moneda (S/ junto a US$), sin tachar */
+.m-price__alt {
+  padding-left: 16px;
+  border-left: 1px solid currentColor;
+  font-size: 18px;
+  font-weight: 500;
+  opacity: 0.85;
+}
+
 .m-price__before {
   display: flex;
   flex-direction: column;

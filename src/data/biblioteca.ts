@@ -50,8 +50,12 @@ export const SHOW_EXCLUSIVE = false
 /** Dónde aterriza el menú «Ediciones de colección» (#/biblioteca/ediciones): la primera sección visible. */
 export const EDICIONES_AT: 'packs' | 'exclusiva' | 'libros' = SHOW_PACKS ? 'packs' : SHOW_EXCLUSIVE ? 'exclusiva' : 'libros'
 export const COLLECTION_PRICE: EditorialPrice = { promo: 450, normal: 670 }
-/** Edición exclusiva (6 obras) en dólares, sin «Antes» (pedido del 22-dic-2026). `COLLECTION_PRICE` queda para los packs. */
-export const COLLECTION_USD = 450
+/**
+ * Edición exclusiva (6 obras): precio en dólares y, al lado, en soles; sin «Antes»
+ * (pedido del 22-dic-2026). `COLLECTION_PRICE` queda para los packs.
+ */
+export const COLLECTION_USD = 130
+export const COLLECTION_PEN = 450
 
 /*
  * Packs (coordenadas relativas a la sección, top 1852 en XD).

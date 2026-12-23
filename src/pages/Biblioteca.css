@@ -69,6 +69,16 @@
   line-height: 1.5;
 }
 
+/* El mismo precio en otra moneda (S/ junto a US$), sin tachar */
+.editorial-price__alt {
+  padding-left: 22px;
+  border-left: 1px solid currentColor;
+  font-size: max(20px, var(--fsmin, 0px));
+  font-weight: 500;
+  line-height: 1.2;
+  opacity: 0.85;
+}
+
 .editorial-price--dark {
   color: var(--cream);
 }

@@ -13,7 +13,7 @@ import { Btn, HLine, Icon, TextIcon, Txt } from '../components/ui'
 import type { Box } from '../components/ui'
 import { FinalCta, OtherPieces } from '../components/sections'
 import { SHOW_CATALOG, WHATSAPP_URL } from '../data/contacto'
-import { BOOKS, COLLECTION_USD, PACKS, PACK_BOOKS, SHOW_BOOK_PRICES, SHOW_EXCLUSIVE, SHOW_PACKS, VISIBLE, EDICIONES_AT, formatUsd } from '../data/biblioteca'
+import { BOOKS, COLLECTION_PEN, COLLECTION_USD, PACKS, PACK_BOOKS, SHOW_BOOK_PRICES, SHOW_EXCLUSIVE, SHOW_PACKS, VISIBLE, EDICIONES_AT, formatUsd } from '../data/biblioteca'
 import type { EditorialPrice } from '../data/biblioteca'
 import './Biblioteca.css'
 
@@ -298,9 +298,13 @@ export function Biblioteca() {
         </Txt>
         <Txt x={200} y={300} f="p" w={600} s={43} lh={45} up c="var(--cream)" as="p">Una biblioteca de poder.</Txt>
         <Txt x={199} y={321} s={16} lh={32} ls={40} c="var(--cream)" width={428}>Disponible con estuche de colección premium.</Txt>
-        <div className="editorial-price editorial-price--dark" style={{ left: 200, top: 389 }} aria-label={`6 obras: ${formatUsd(COLLECTION_USD)}`}>
+        <div
+          className="editorial-price editorial-price--dark" style={{ left: 200, top: 389 }}
+          aria-label={`6 obras: ${formatUsd(COLLECTION_USD)} o S/${COLLECTION_PEN}`}
+        >
           <span className="editorial-price__label" aria-hidden>6 obras</span>
           <strong className="editorial-price__promo" aria-hidden>{formatUsd(COLLECTION_USD)}</strong>
+          <span className="editorial-price__alt" aria-hidden>S/{COLLECTION_PEN}</span>
         </div>
         <Txt x={200} y={458} s={12} lh={16} c="var(--cream)">Precio de los libros; estuche a consultar.</Txt>
         <Btn

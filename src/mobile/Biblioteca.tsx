@@ -6,7 +6,7 @@ import nextSvg from '../assets/icons/carousel-next.svg?raw'
 import whatsapp from '../assets/icons/whatsapp.svg?raw'
 import download from '../assets/icons/btn-download.svg?raw'
 import amazon from '../assets/icons/amazon.svg?raw'
-import { BOOKS, COLLECTION_USD, PACKS, PACK_BOOKS, SHOW_BOOK_PRICES, SHOW_EXCLUSIVE, SHOW_PACKS, EDICIONES_AT, formatUsd } from '../data/biblioteca'
+import { BOOKS, COLLECTION_PEN, COLLECTION_USD, PACKS, PACK_BOOKS, SHOW_BOOK_PRICES, SHOW_EXCLUSIVE, SHOW_PACKS, EDICIONES_AT, formatUsd } from '../data/biblioteca'
 import { SHOW_CATALOG, WHATSAPP_URL, mailto } from '../data/contacto'
 import { TW } from '../components/typewriter'
 import { Button, CategoryHero, FinalCta, Kicker, OtherPieces, Price, Rule, Shine, Svg, Title } from './ui'
@@ -285,9 +285,10 @@ export function Biblioteca() {
         </div>
         <div className="m-wrap m-excl__body">
           <p className="m-text is-light" data-reveal>Disponible con estuche de colección premium.</p>
-          <p className="m-price is-dark" aria-label={`6 obras: ${formatUsd(COLLECTION_USD)}`}>
+          <p className="m-price is-dark" aria-label={`6 obras: ${formatUsd(COLLECTION_USD)} o S/${COLLECTION_PEN}`}>
             <span className="m-price__label" aria-hidden>6 obras</span>
             <strong aria-hidden>{formatUsd(COLLECTION_USD)}</strong>
+            <span className="m-price__alt" aria-hidden>S/{COLLECTION_PEN}</span>
           </p>
           <p className="m-excl__note">Precio de los libros; estuche a consultar.</p>
           <Button href={mailto('Consulta — Edición exclusiva Goberna (06 obras)')}>Consultar este pack</Button>
