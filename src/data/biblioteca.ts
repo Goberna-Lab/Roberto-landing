@@ -36,11 +36,22 @@ export const VISIBLE = 3
 
 /**
  * Sección de packs («Construye tu Biblioteca Goberna») oculta en escritorio y
- * móvil (pedido del 22-dic-2026). Mientras esté oculta, el menú «Ediciones de
- * colección» lleva a la Edición exclusiva. Para volver a mostrarla: `true`.
+ * móvil (pedido del 22-dic-2026). A dónde lleva entonces el menú «Ediciones de
+ * colección»: ver `EDICIONES_AT`. Para volver a mostrarla: `true`.
  */
 export const SHOW_PACKS = false
+
+/**
+ * Edición exclusiva («06 obras») oculta en escritorio y móvil por ahora
+ * (pedido del 22-dic-2026). Para volver a mostrarla: `true`.
+ */
+export const SHOW_EXCLUSIVE = false
+
+/** Dónde aterriza el menú «Ediciones de colección» (#/biblioteca/ediciones): la primera sección visible. */
+export const EDICIONES_AT: 'packs' | 'exclusiva' | 'libros' = SHOW_PACKS ? 'packs' : SHOW_EXCLUSIVE ? 'exclusiva' : 'libros'
 export const COLLECTION_PRICE: EditorialPrice = { promo: 450, normal: 670 }
+/** Edición exclusiva (6 obras) en dólares, sin «Antes» (pedido del 22-dic-2026). `COLLECTION_PRICE` queda para los packs. */
+export const COLLECTION_USD = 450
 
 /*
  * Packs (coordenadas relativas a la sección, top 1852 en XD).

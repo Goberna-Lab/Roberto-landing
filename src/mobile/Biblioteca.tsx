@@ -6,7 +6,7 @@ import nextSvg from '../assets/icons/carousel-next.svg?raw'
 import whatsapp from '../assets/icons/whatsapp.svg?raw'
 import download from '../assets/icons/btn-download.svg?raw'
 import amazon from '../assets/icons/amazon.svg?raw'
-import { BOOKS, COLLECTION_PRICE, PACKS, PACK_BOOKS, SHOW_BOOK_PRICES, SHOW_PACKS, formatUsd } from '../data/biblioteca'
+import { BOOKS, COLLECTION_USD, PACKS, PACK_BOOKS, SHOW_BOOK_PRICES, SHOW_EXCLUSIVE, SHOW_PACKS, EDICIONES_AT, formatUsd } from '../data/biblioteca'
 import { SHOW_CATALOG, WHATSAPP_URL, mailto } from '../data/contacto'
 import { TW } from '../components/typewriter'
 import { Button, CategoryHero, FinalCta, Kicker, OtherPieces, Price, Rule, Shine, Svg, Title } from './ui'
@@ -245,7 +245,7 @@ export function Biblioteca() {
     <>
       <CategoryHero img={asset('biblioteca-hero.webp')} pos="20% 50%" title="Ideas que amplían la mirada" />
 
-      <section className="m-lib m-wrap">
+      <section id={EDICIONES_AT === 'libros' ? 'ediciones' : undefined} className="m-lib m-wrap">
         <Kicker>Biblioteca Goberna</Kicker>
         <Title gold="6 Títulos." after=" Distintas perspectivas" className="is-lib" />
         <p className="m-text" data-reveal>
@@ -264,8 +264,9 @@ export function Biblioteca() {
       {SHOW_PACKS && <Packs />}
 
       {/* ── Edición exclusiva ────────────────────────────────── */}
-      {/* Sin packs, el menú «Ediciones de colección» (#/biblioteca/ediciones) llega aquí */}
-      <section id={SHOW_PACKS ? undefined : 'ediciones'} className="m-excl">
+      {/* Oculta por ahora (SHOW_EXCLUSIVE) */}
+      {SHOW_EXCLUSIVE && (
+      <section id={EDICIONES_AT === 'exclusiva' ? 'ediciones' : undefined} className="m-excl">
         <div className="m-excl__bg" aria-hidden>
           <img src={asset('exclusiva-fondo.webp')} alt="" loading="lazy" decoding="async" />
         </div>
@@ -284,7 +285,10 @@ export function Biblioteca() {
         </div>
         <div className="m-wrap m-excl__body">
           <p className="m-text is-light" data-reveal>Disponible con estuche de colección premium.</p>
-          <Price price={COLLECTION_PRICE} label="6 obras" dark />
+          <p className="m-price is-dark" aria-label={`6 obras: ${formatUsd(COLLECTION_USD)}`}>
+            <span className="m-price__label" aria-hidden>6 obras</span>
+            <strong aria-hidden>{formatUsd(COLLECTION_USD)}</strong>
+          </p>
           <p className="m-excl__note">Precio de los libros; estuche a consultar.</p>
           <Button href={mailto('Consulta — Edición exclusiva Goberna (06 obras)')}>Consultar este pack</Button>
           <a className="m-excl__wa" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
@@ -293,6 +297,7 @@ export function Biblioteca() {
           </a>
         </div>
       </section>
+      )}
 
       <OtherPieces />
       <FinalCta />

@@ -13,7 +13,7 @@ import { Btn, HLine, Icon, TextIcon, Txt } from '../components/ui'
 import type { Box } from '../components/ui'
 import { FinalCta, OtherPieces } from '../components/sections'
 import { SHOW_CATALOG, WHATSAPP_URL } from '../data/contacto'
-import { BOOKS, COLLECTION_PRICE, PACKS, PACK_BOOKS, SHOW_BOOK_PRICES, SHOW_PACKS, VISIBLE, formatUsd } from '../data/biblioteca'
+import { BOOKS, COLLECTION_USD, PACKS, PACK_BOOKS, SHOW_BOOK_PRICES, SHOW_EXCLUSIVE, SHOW_PACKS, VISIBLE, EDICIONES_AT, formatUsd } from '../data/biblioteca'
 import type { EditorialPrice } from '../data/biblioteca'
 import './Biblioteca.css'
 
@@ -147,7 +147,7 @@ export function Biblioteca() {
 
       {/* ── 6 títulos ────────────────────────────────────────── */}
       {/* 1152 del XD + 40 de aire bajo el logo de Amazon (el carrusel baja 40) + aire bajo el botón de compra */}
-      <section className="sec" style={{ height: SHOW_BOOK_PRICES ? 1252 : 1212, background: 'var(--ivory)' }}>
+      <section id={EDICIONES_AT === 'libros' ? 'ediciones' : undefined} className="sec" style={{ height: SHOW_BOOK_PRICES ? 1252 : 1212, background: 'var(--ivory)' }}>
         <Txt x={200} y={119} w={600} s={18} lh={22} ls={140} up c="var(--navy)">Biblioteca Goberna</Txt>
         <Txt x={200} y={265} f="p" w={500} s={64} lh={71} c="var(--navy)" as="h2" className="tw-title">
           <span className="it gold"><TW text={'6 Títulos.\n'} /></span>
@@ -283,8 +283,9 @@ export function Biblioteca() {
       )}
 
       {/* ── Edición exclusiva ────────────────────────────────── */}
-      {/* Sin packs, el menú «Ediciones de colección» (#/biblioteca/ediciones) llega aquí */}
-      <section id={SHOW_PACKS ? undefined : 'ediciones'} className="sec" style={{ height: 750 }}>
+      {/* Oculta por ahora (SHOW_EXCLUSIVE) */}
+      {SHOW_EXCLUSIVE && (
+      <section id={EDICIONES_AT === 'exclusiva' ? 'ediciones' : undefined} className="sec" style={{ height: 750 }}>
         {/* Escena con zoom al entrar (fondo y estuche juntos) */}
         <div className="abs zoom-bg" style={{ inset: 0 }}>
           {/* Fondo 55px más arriba que en el XD (top -148): así el piso queda bajo el estuche y no flota */}
@@ -297,7 +298,10 @@ export function Biblioteca() {
         </Txt>
         <Txt x={200} y={300} f="p" w={600} s={43} lh={45} up c="var(--cream)" as="p">Una biblioteca de poder.</Txt>
         <Txt x={199} y={321} s={16} lh={32} ls={40} c="var(--cream)" width={428}>Disponible con estuche de colección premium.</Txt>
-        <BookPrice price={COLLECTION_PRICE} x={200} y={389} dark label="6 obras" />
+        <div className="editorial-price editorial-price--dark" style={{ left: 200, top: 389 }} aria-label={`6 obras: ${formatUsd(COLLECTION_USD)}`}>
+          <span className="editorial-price__label" aria-hidden>6 obras</span>
+          <strong className="editorial-price__promo" aria-hidden>{formatUsd(COLLECTION_USD)}</strong>
+        </div>
         <Txt x={200} y={458} s={12} lh={16} c="var(--cream)">Precio de los libros; estuche a consultar.</Txt>
         <Btn
           x={200} y={489.6} variant="solid" href="#contacto" label="Consultar este pack"
@@ -305,6 +309,7 @@ export function Biblioteca() {
         />
         <AsesorLink y={570.2} />
       </section>
+      )}
 
       <OtherPieces height={378} cardsTop={80} />
       <FinalCta />
