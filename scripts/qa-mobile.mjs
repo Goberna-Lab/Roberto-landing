@@ -170,7 +170,7 @@ for (const w of [390, 320]) {
   const facts = await dialog(page).locator('.m-facts').textContent()
   check(['Bronce de 1/16', '8 CM', 'US$ 50'].every((t) => facts.includes(t)), 'ficha de medalla: material, diámetro y precios del catálogo', `ficha de medalla: datos (${facts})`)
   const mail = await dialog(page).locator('.m-sheet__foot a').getAttribute('href')
-  check(mail.startsWith('mailto:informes@goberna.pe'), 'ficha de medalla: CTA al correo de contacto', `ficha: CTA ${mail}`)
+  check(mail.startsWith('https://api.whatsapp.com/send?phone=51970356062') && decodeURIComponent(mail).includes('Medalla del Asesor Presidencial'), 'ficha de medalla: CTA al WhatsApp con el nombre de la pieza', `ficha: CTA ${mail}`)
   if (w === 390) await shot(page, `ficha-medalla-${w}`)
   await page.keyboard.press('Escape')
   await page.waitForTimeout(600)

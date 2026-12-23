@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { mailto } from '../data/contacto'
+import { askPiece } from '../data/contacto'
 import { Button, Kicker, Piece, Rule, Specs, Title } from './ui'
 import { flat } from './text'
 import './catalog.css'
@@ -90,7 +90,7 @@ export function Gallery({ slides, label }: { slides: ReactNode[]; label: string 
   )
 }
 
-/** Llamada a la acción fija al pie de la ficha: consulta por correo con el nombre de la pieza. */
+/** Llamada a la acción fija al pie de la ficha: consulta por WhatsApp con el nombre de la pieza. */
 export function SheetCta({ name }: { name: string }) {
-  return <Button href={mailto(`Solicitud de información — ${name}`)}>Solicitar información</Button>
+  return <Button href={askPiece(name)}>Solicitar información</Button>
 }

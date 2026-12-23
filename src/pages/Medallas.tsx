@@ -13,7 +13,7 @@ import { useLaptop } from '../viewport'
 import { irA } from '../routes'
 import { CRISTALES, DETAILS, PIECE_PRICE, MEDALS, PLACAS, SPECS } from '../data/medallas'
 import type { Detail, Piece } from '../data/medallas'
-import { SHOW_CATALOG } from '../data/contacto'
+import { SHOW_CATALOG, askPiece } from '../data/contacto'
 import './Medallas.css'
 
 /* Columnas del grid: x del pedestal (476px de ancho) */
@@ -87,7 +87,7 @@ function MedalPanel({ m }: { m: Detail }) {
       <VLine x={1223.5} y={240} h={100} />
 
       {/* En laptop los botones del XD (9px) serían ilegibles: se usan los de tamaño normal */}
-      <Btn x={430} y={laptop ? 367 : 381} variant="solid" small={!laptop} href="#contacto" />
+      <Btn x={430} y={laptop ? 367 : 381} variant="solid" small={!laptop} href={askPiece(m.name)} />
       {SHOW_CATALOG && <Btn x={laptop ? 804 : 681} y={laptop ? 367 : 381} variant="outline" small={!laptop} darkText href="#contacto" />}
     </div>
   )
