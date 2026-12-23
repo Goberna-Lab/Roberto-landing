@@ -168,7 +168,7 @@ for (const w of [390, 320]) {
   const medalOk = (await enRuta(page, '#/medallas/1')) && (await dialog(page).count()) && (await dialog(page).textContent()).includes('Medalla del Asesor Presidencial') && (await htmlLocked(page))
   check(medalOk, 'ficha de medalla: abre con la ruta #/medallas/1', 'ficha de medalla: no abre')
   const facts = await dialog(page).locator('.m-facts').textContent()
-  check(['Bronce de 1/16', '8 CM', '180', 'S/250'].every((t) => facts.includes(t)), 'ficha de medalla: material, diámetro y precios del catálogo', `ficha de medalla: datos (${facts})`)
+  check(['Bronce de 1/16', '8 CM', 'US$ 50'].every((t) => facts.includes(t)), 'ficha de medalla: material, diámetro y precios del catálogo', `ficha de medalla: datos (${facts})`)
   const mail = await dialog(page).locator('.m-sheet__foot a').getAttribute('href')
   check(mail.startsWith('mailto:informes@goberna.pe'), 'ficha de medalla: CTA al correo de contacto', `ficha: CTA ${mail}`)
   if (w === 390) await shot(page, `ficha-medalla-${w}`)

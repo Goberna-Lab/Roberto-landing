@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import type { ReactNode } from 'react'
 import { mailto } from '../data/contacto'
 import { Button, Kicker, Piece, Rule, Specs, Title } from './ui'
@@ -61,11 +60,10 @@ export function Category({
 }
 
 /**
- * Galería de la ficha: una o varias fotos con desplazamiento horizontal y
- * puntos que indican la foto visible.
+ * Galería de la ficha: una o varias fotos con desplazamiento horizontal, sin
+ * puntos (se confundían con una barra de desplazamiento; pedido del 23-dic-2026).
  */
 export function Gallery({ slides, label }: { slides: ReactNode[]; label: string }) {
-  const [at, setAt] = useState(0)
   if (slides.length === 1) {
     return (
       <div className="m-gallery">
@@ -81,16 +79,12 @@ export function Gallery({ slides, label }: { slides: ReactNode[]; label: string 
         aria-roledescription="galería"
         aria-label={label}
         tabIndex={0}
-        onScroll={(e) => setAt(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))}
       >
         {slides.map((s, i) => (
           <div key={i} className="m-gallery__slide" aria-label={`Foto ${i + 1} de ${slides.length}`} role="group">
             {s}
           </div>
         ))}
-      </div>
-      <div className="m-gallery__dots" aria-hidden>
-        {slides.map((_, i) => <span key={i} className={i === at ? 'is-on' : ''} />)}
       </div>
     </div>
   )

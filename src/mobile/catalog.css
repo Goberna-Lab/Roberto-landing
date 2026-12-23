@@ -272,18 +272,6 @@
   scale: 1.15;
 }
 
-.m-gallery__dots {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 12px;
-  display: flex;
-  justify-content: center;
-  gap: 6px;
-  pointer-events: none;
-}
-
-.m-gallery__dots span,
 .m-packs__dots span {
   width: 6px;
   height: 6px;
@@ -292,7 +280,6 @@
   transition: width 0.3s ease-out, background-color 0.3s ease-out;
 }
 
-.m-gallery__dots .is-on,
 .m-packs__dots .is-on {
   width: 18px;
   background: var(--gold);
@@ -354,13 +341,6 @@
 
 .m-facts .is-price small {
   font-size: 17px;
-}
-
-.m-facts__before {
-  display: block;
-  margin-top: 6px;
-  font-size: 12px;
-  opacity: 0.55;
 }
 
 /* ── Tablet ──────────────────────────────────────────────────────────── */
