@@ -10,6 +10,7 @@ import { Btn, HLine, Icon, Masked, Txt, VLine } from '../components/ui'
 import { FinalCta, GoldDash, OtherPieces } from '../components/sections'
 import { PieceShine } from '../components/PieceShine'
 import { useLaptop } from '../viewport'
+import { irA } from '../routes'
 import { CRISTALES, DETAILS, MEDALS, PLACAS, SPECS } from '../data/medallas'
 import type { Detail, Piece } from '../data/medallas'
 import { SHOW_CATALOG } from '../data/contacto'
@@ -104,7 +105,7 @@ export function Medallas({ selected }: { selected?: number }) {
   const open = valid ? `${Math.floor((valid - 1) / COLS.length)}-${(valid - 1) % COLS.length}` : null
   const firstRowOpen = Boolean(valid && valid <= COLS.length)
   const toggle = (n: number) => {
-    location.hash = valid === n ? '#/medallas' : `#/medallas/${n}`
+    irA(valid === n ? '#/medallas' : `#/medallas/${n}`)
   }
 
   // Al entrar directo con #/medallas/n, llevar la medalla y su panel a la vista

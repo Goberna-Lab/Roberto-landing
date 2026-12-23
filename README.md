@@ -61,7 +61,10 @@ versiones leen el mismo catálogo de `src/data/` y usan las mismas rutas.
   en el asunto. "Hablar con un asesor" lleva a `#contacto` (no hay número de
   WhatsApp en el proyecto).
 
-## Páginas (rutas por hash)
+## Páginas
+
+La dirección se ve siempre limpia, sin `#`: la ruta vive en el historial
+(`src/routes.ts`). Un enlace con ruta abre su pantalla y la barra se limpia.
 
 | Artboard XD | Ruta |
 |---|---|

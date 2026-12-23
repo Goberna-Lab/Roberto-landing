@@ -44,6 +44,9 @@ const newPage = async (w, opts = {}) => {
   return page
 }
 
+/** La ruta vive en el historial y la dirección queda siempre sin «#» (src/routes.ts). */
+const enRuta = (page, ruta) => page.evaluate((r) => history.state?.ruta === r && !location.href.includes('#'), ruta)
+
 /** Recorre la página (scroll instantáneo) para disparar revelados e imágenes diferidas. */
 const walk = (page) =>
   page.evaluate(async () => {
@@ -147,7 +150,7 @@ for (const w of [390, 320]) {
   await page.locator('.m-menu a', { hasText: 'Pines institucionales' }).tap()
   await page.waitForTimeout(600)
   check(
-    page.url().endsWith('#/pines') && !(await page.locator('.m-header.is-open').count()) && (await page.locator('.m-coll.is-pins').count()),
+    (await enRuta(page, '#/pines')) && !(await page.locator('.m-header.is-open').count()) && (await page.locator('.m-coll.is-pins').count()),
     'menú: navega a Pines y se cierra',
     `menú: navegación a Pines (${page.url()})`,
   )
@@ -156,13 +159,13 @@ for (const w of [390, 320]) {
   await page.locator('.m-menu a', { hasText: 'Packs y ediciones' }).tap()
   await page.waitForTimeout(900)
   const packsTop = await page.evaluate(() => document.getElementById('ediciones')?.getBoundingClientRect().top)
-  check(page.url().endsWith('#/biblioteca/ediciones') && Math.abs(packsTop - 64) < 80, 'menú: lleva a la sección de ediciones', `menú: sección de ediciones (top ${packsTop})`)
+  check((await enRuta(page, '#/biblioteca/ediciones')) && Math.abs(packsTop - 64) < 80, 'menú: lleva a la sección de ediciones', `menú: sección de ediciones (top ${packsTop})`)
 
   // Ficha de medalla con ruta propia
   await page.goto(BASE + '#/medallas', { waitUntil: 'networkidle' })
   await tap(page.locator('.m-card').first())
   await page.waitForTimeout(700)
-  const medalOk = page.url().endsWith('#/medallas/1') && (await dialog(page).count()) && (await dialog(page).textContent()).includes('Medalla del Asesor Presidencial') && (await htmlLocked(page))
+  const medalOk = (await enRuta(page, '#/medallas/1')) && (await dialog(page).count()) && (await dialog(page).textContent()).includes('Medalla del Asesor Presidencial') && (await htmlLocked(page))
   check(medalOk, 'ficha de medalla: abre con la ruta #/medallas/1', 'ficha de medalla: no abre')
   const facts = await dialog(page).locator('.m-facts').textContent()
   check(['Bronce de 1/16', '8 CM', '180', 'S/250'].every((t) => facts.includes(t)), 'ficha de medalla: material, diámetro y precios del catálogo', `ficha de medalla: datos (${facts})`)
@@ -171,7 +174,7 @@ for (const w of [390, 320]) {
   if (w === 390) await shot(page, `ficha-medalla-${w}`)
   await page.keyboard.press('Escape')
   await page.waitForTimeout(600)
-  check(!(await dialog(page).count()) && page.url().endsWith('#/medallas') && !(await htmlLocked(page)), 'ficha de medalla: Escape cierra y vuelve a #/medallas', `ficha: Escape (${page.url()})`)
+  check(!(await dialog(page).count()) && (await enRuta(page, '#/medallas')) && !(await htmlLocked(page)), 'ficha de medalla: Escape cierra y vuelve a #/medallas', `ficha: Escape (${page.url()})`)
   await tap(page.locator('.m-card').nth(4))
   await page.waitForTimeout(600)
   await page.mouse.click(w / 2, 20) // fondo oscuro
@@ -187,7 +190,7 @@ for (const w of [390, 320]) {
   check((await dialog(page).textContent()).includes('OSINT'), 'ficha de medalla: abre directo desde #/medallas/7', 'ficha: entrada directa')
   await dialog(page).locator('.m-sheet__close').tap()
   await page.waitForTimeout(600)
-  check(!(await dialog(page).count()) && page.url().endsWith('#/medallas'), 'ficha de medalla: la X la cierra', 'ficha: X')
+  check(!(await dialog(page).count()) && (await enRuta(page, '#/medallas')), 'ficha de medalla: la X la cierra', 'ficha: X')
   // Placa y cristal
   await tap(page.locator('.m-card', { hasText: 'criminólogo' }))
   await page.waitForTimeout(600)

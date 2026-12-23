@@ -37,19 +37,10 @@ export function Header({ page }: { page: Page }) {
     return () => document.removeEventListener('keydown', onKey)
   }, [open])
 
-  // Elegir la ruta en la que ya se está no cambia el hash: se lleva a su sección
-  const pick = (href: string) => {
-    setOpen(false)
-    if (href !== location.hash && !(href === '#/' && location.hash === '')) return
-    const section = href.split('/')[2]
-    if (section) document.getElementById(section)?.scrollIntoView({ behavior: 'smooth' })
-    else window.scrollTo({ top: 0, behavior: 'smooth' })
-  }
-
   return (
     <header className={`m-header ${open ? 'is-open' : ''}`}>
       <div className="m-header__bar">
-        <a href="#/" className="m-header__logo" aria-label="Goberna — inicio" onClick={() => pick('#/')}>
+        <a href="#/" className="m-header__logo" aria-label="Goberna — inicio" onClick={() => setOpen(false)}>
           <img src={logo} alt="Goberna" width={132} height={33} />
         </a>
         <button
@@ -71,7 +62,7 @@ export function Header({ page }: { page: Page }) {
           <ol>
             {MENU.map((m, i) => (
               <li key={m.href} style={{ ['--i' as string]: i }}>
-                <a href={m.href} onClick={() => pick(m.href)} aria-current={m.page === page ? 'page' : undefined}>
+                <a href={m.href} onClick={() => setOpen(false)} aria-current={m.page === page ? 'page' : undefined}>
                   <span className="m-menu__kicker">{m.kicker}</span>
                   <span className="m-menu__label">{m.label}</span>
                 </a>

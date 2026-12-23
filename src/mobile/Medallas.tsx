@@ -10,6 +10,7 @@ import { Card, Category, CollectionHead, Gallery, SheetCta } from './catalog'
 import { Sheet } from './Sheet'
 import { CategoryHero, FinalCta, OtherPieces, Piece, Rule, Svg, Title } from './ui'
 import { flat } from './text'
+import { irA } from '../routes'
 
 /* Escena de cristales: caja que envuelve las tres piezas en el XD */
 const SCENE = { x: 750, y: 177, w: 986, h: 609 }
@@ -25,11 +26,11 @@ export function Medallas({ selected }: { selected?: number }) {
   const pushed = useRef(false)
   const openMedal = (n: number) => {
     pushed.current = true
-    location.hash = `#/medallas/${n}`
+    irA(`#/medallas/${n}`)
   }
   const closeMedal = () => {
     if (pushed.current) history.back()
-    else location.replace('#/medallas')
+    else irA('#/medallas', true)
     pushed.current = false
   }
   // Placas y cristales no tienen ruta propia en el sitio: ficha local

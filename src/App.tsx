@@ -9,7 +9,7 @@ import { Pines } from './pages/Pines'
 import { MobileApp } from './mobile/MobileApp'
 import { WhatsAppFloat } from './components/WhatsAppFloat'
 import { useMobile } from './viewport'
-import type { Page } from './routes'
+import { escucharRuta, irA, rutaActual, type Page } from './routes'
 
 const TITLES: Record<Page, string> = {
   inicio: 'Goberna · Colección Institucional 2026',
@@ -18,7 +18,7 @@ const TITLES: Record<Page, string> = {
   biblioteca: 'Biblioteca Goberna · Libros y ediciones de colección',
 }
 
-/* Rutas por hash (pantallas del XD):
+/* Rutas (pantallas del XD). Viven en el historial, no en la dirección: ver routes.ts.
    #/              → 1 · inicio            (#/inicio/pines → sección)
    #/medallas      → 2 · categoría medallas
    #/medallas/1    → 3 · medalla seleccionada (solo la 1.ª, como el XD)
@@ -31,26 +31,20 @@ function parse(hash: string): { page: Page; section?: string } {
 }
 
 function App() {
-  const [route, setRoute] = useState(() => parse(location.hash))
+  const [route, setRoute] = useState(() => parse(rutaActual()))
 
-  useEffect(() => {
-    const onHash = () => {
-      // "#contacto" y similares son anclas de la página actual, no rutas
-      if (!location.hash.startsWith('#/') && location.hash !== '') return
-      setRoute(parse(location.hash))
-    }
-    window.addEventListener('hashchange', onHash)
-    return () => window.removeEventListener('hashchange', onHash)
-  }, [])
+  useEffect(() => escucharRuta(() => setRoute(parse(rutaActual()))), [])
 
-  // Anclas internas: desplazamiento suave sin cambiar de ruta
+  // Enlaces internos: ni las rutas ni las anclas se escriben en la dirección
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
-      const a = (e.target as HTMLElement).closest('a')
-      const href = a?.getAttribute('href')
-      if (!href || !href.startsWith('#') || href.startsWith('#/')) return
+      const href = (e.target as HTMLElement).closest('a')?.getAttribute('href')
+      if (!href || !href.startsWith('#')) return
+      // Ctrl/Cmd/Mayús + clic: que el navegador abra su pestaña o ventana
+      if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return
       e.preventDefault()
-      document.getElementById(href.slice(1))?.scrollIntoView({ behavior: 'smooth' })
+      if (href.startsWith('#/')) irA(href)
+      else document.getElementById(href.slice(1))?.scrollIntoView({ behavior: 'smooth' })
     }
     document.addEventListener('click', onClick)
     return () => document.removeEventListener('click', onClick)
