@@ -148,7 +148,7 @@ export function OtherPieces({ title }: { title?: boolean }) {
         {OTHERS.map((o) => (
           <a key={o.href} href={o.href} className="m-other" data-reveal>
             <span className="m-other__img">
-              <img src={o.img.src} alt="" loading="lazy" decoding="async" />
+              <img src={o.img.src} alt="" loading="lazy" decoding="async" style={'pos' in o.img ? { objectPosition: o.img.pos } : undefined} />
             </span>
             <span className="m-other__text">
               <span className="m-other__title">{flat(o.title)}</span>

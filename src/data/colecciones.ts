@@ -19,6 +19,7 @@ export const OTHERS = [
     title: 'Biblioteca del\npoder',
     desc: 'Libros, packs y colecciones premium',
     href: '#/biblioteca',
-    img: { src: asset('banner-libros.webp'), mask: [0, 0, 191, 186], box: [-21, -2, 402, 188] },
+    // `pos`: encuadre en mobile; el banner es ancho y los libros están a la izquierda
+    img: { src: asset('banner-libros.webp'), mask: [0, 0, 191, 186], box: [-21, -2, 402, 188], pos: '10% 50%' },
   },
 ] as const
