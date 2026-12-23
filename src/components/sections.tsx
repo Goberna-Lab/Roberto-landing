@@ -2,7 +2,7 @@ import toTopArrow from '../assets/icons/to-top-arrow.svg?raw'
 import { TW } from './typewriter'
 import { asset } from '../asset'
 import { Btn, HLine, Masked, MiniLink, Txt } from './ui'
-import { SHOW_CATALOG, mailto } from '../data/contacto'
+import { SHOW_CATALOG, WHATSAPP_URL } from '../data/contacto'
 import { OTHERS } from '../data/colecciones'
 import './sections.css'
 
@@ -34,7 +34,8 @@ export function FinalCta() {
         <Txt x={997} y={207} f="p" w={700} s={60} lh={70} up c="var(--cream)" width={723} as="h2" className="tw-title">
           <TW text="Encuentra una pieza para reconocer lo construido." />
         </Txt>
-        <Btn x={996} y={472} variant="solid" href={mailto()} />
+        {/* «Solicitar información» abre el WhatsApp de ventas (pedido del 23-dic-2026) */}
+        <Btn x={996} y={472} variant="solid" href={WHATSAPP_URL} />
         {SHOW_CATALOG && <Btn x={1370} y={472} variant="outline" href="#contacto" />}
         {/* Sin barra de pie: la página termina con el banner; "volver arriba"
             queda a la misma distancia del borde inferior (104 − 20 = 84 px) */}

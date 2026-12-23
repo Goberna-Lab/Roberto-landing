@@ -233,6 +233,7 @@ export function Btn({ x, y, variant, href, small, darkText, label: customLabel, 
       className={`btn btn--${variant} ${darkText ? 'btn--dark-text' : ''}`}
       style={{ left: x, top: y, width: w, height: h }}
       download={!solid && href.endsWith('.pdf') ? true : undefined}
+      {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
     >
       {small ? (
         <Txt x={textX} y={baseY} w={600} s={9} lh={11} ls={60} up as="span">{content}</Txt>

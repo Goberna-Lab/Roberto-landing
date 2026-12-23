@@ -7,7 +7,7 @@ import btnDownload from '../assets/icons/btn-download.svg?raw'
 import toTopArrow from '../assets/icons/to-top-arrow.svg?raw'
 import { TW } from '../components/typewriter'
 import { OTHERS } from '../data/colecciones'
-import { SHOW_CATALOG, mailto } from '../data/contacto'
+import { SHOW_CATALOG, WHATSAPP_URL } from '../data/contacto'
 import type { EditorialPrice } from '../data/biblioteca'
 import { flat } from './text'
 import { PieceShine } from '../components/PieceShine'
@@ -50,12 +50,15 @@ export function CtaLink({ href, children = 'Descubrir la colección', down, ligh
   )
 }
 
+/** Enlaces fuera del sitio (WhatsApp): pestaña nueva. */
+const external = (href: string) => (href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})
+
 /** Botón sólido (dorado) o de borde, a todo el ancho en mobile. */
 export function Button({
   href, children, outline, dark, download, onClick, className = '',
 }: { href: string; children: ReactNode; outline?: boolean; dark?: boolean; download?: boolean; onClick?: () => void; className?: string }) {
   return (
-    <a href={href} onClick={onClick} className={`m-btn ${outline ? 'm-btn--outline' : 'm-btn--solid'} ${dark ? 'is-dark' : ''} ${className}`}>
+    <a href={href} onClick={onClick} {...external(href)} className={`m-btn ${outline ? 'm-btn--outline' : 'm-btn--solid'} ${dark ? 'is-dark' : ''} ${className}`}>
       <span>{children}</span>
       <Svg svg={download ? btnDownload : btnArrow} className={download ? 'm-btn__dl' : 'm-btn__arrow'} />
     </a>
@@ -177,7 +180,7 @@ export function FinalCta() {
             <TW text="Encuentra una pieza para reconocer lo construido." />
           </h2>
           <div className="m-final__btns" data-reveal>
-            <Button href={mailto()}>Solicitar información</Button>
+            <Button href={WHATSAPP_URL}>Solicitar información</Button>
             {SHOW_CATALOG && <Button href="#contacto" outline download>Descargar catálogo PDF</Button>}
           </div>
         </div>
