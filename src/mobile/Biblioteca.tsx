@@ -6,6 +6,7 @@ import nextSvg from '../assets/icons/carousel-next.svg?raw'
 import whatsapp from '../assets/icons/whatsapp.svg?raw'
 import download from '../assets/icons/btn-download.svg?raw'
 import amazon from '../assets/icons/amazon.svg?raw'
+import amazonApp from '../assets/icons/amazon-app.svg?raw'
 import { BOOKS, COLLECTION_PEN, COLLECTION_USD, PACKS, PACK_BOOKS, SHOW_BOOK_PRICES, SHOW_EXCLUSIVE, SHOW_PACKS, EDICIONES_AT, formatUsd } from '../data/biblioteca'
 import { SHOW_CATALOG, WHATSAPP_URL, mailto } from '../data/contacto'
 import { TW } from '../components/typewriter'
@@ -102,8 +103,8 @@ function Books() {
                 className="m-book__buy" href={b.amazon} target="_blank" rel="noopener noreferrer" onClick={onBookClick}
                 aria-label={`Comprar ${title} en Amazon (se abre en una pestaña nueva)`}
               >
-                Comprar en
-                <Svg svg={amazon} className="m-book__buy-logo" />
+                <Svg svg={amazonApp} className="m-book__buy-ico" />
+                Comprar en Amazon
               </a>
               {SHOW_BOOK_PRICES && <p className={`m-usd${b.usd ? '' : ' is-pending'}`}>{b.usd ? formatUsd(b.usd) : 'Precio en Amazon'}</p>}
             </li>

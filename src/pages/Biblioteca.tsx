@@ -9,6 +9,7 @@ import nextSvg from '../assets/icons/carousel-next.svg?raw'
 import whatsapp from '../assets/icons/whatsapp.svg?raw'
 import download from '../assets/icons/btn-download.svg?raw'
 import amazon from '../assets/icons/amazon.svg?raw'
+import amazonApp from '../assets/icons/amazon-app.svg?raw'
 import { Btn, HLine, Icon, TextIcon, Txt } from '../components/ui'
 import type { Box } from '../components/ui'
 import { FinalCta, OtherPieces } from '../components/sections'
@@ -175,16 +176,16 @@ export function Biblioteca() {
                   aria-label={`Comprar ${b.title.replace('\n', ' ')} en Amazon (se abre en una pestaña nueva)`}
                 >
                   <img className="abs" src={b.img} alt={b.title.replace('\n', ' ')} loading="lazy" style={{ left: 0, top: 0, width: b.w, height: 439 }} />
-                  <Txt x={b.tx} y={484} w={600} s={i === 6 ? 15 : 16} lh={19} ls={140} c="var(--gold)">{String(i + 1).padStart(2, '0')}</Txt>
-                  <Txt x={b.tx} y={505} w={600} s={17} lh={28} ls={140} c="var(--navy)" width={i === 5 ? 364 : 345} as="h3">{b.title}</Txt>
+                  <Txt x={b.tx} y={484} w={600} s={b.nSize ?? 16} lh={19} ls={140} c="var(--gold)">{String(i + 1).padStart(2, '0')}</Txt>
+                  <Txt x={b.tx} y={505} w={600} s={17} lh={28} ls={140} c="var(--navy)" width={b.titleW ?? 345} as="h3">{b.title}</Txt>
                 </a>
                 {/* Compra directa de ese libro en Amazon y, debajo, su precio en dólares (oculto) */}
                 <a
                   className="book-buy" href={b.amazon} target="_blank" rel="noopener noreferrer" style={{ left: b.tx, top: SHOW_BOOK_PRICES ? 582 : 596 }}
                   aria-label={`Comprar ${b.title.replace('\n', ' ')} en Amazon (se abre en una pestaña nueva)`}
                 >
-                  Comprar en
-                  <span className="book-buy__logo" aria-hidden dangerouslySetInnerHTML={{ __html: amazon }} />
+                  <span className="book-buy__ico" aria-hidden dangerouslySetInnerHTML={{ __html: amazonApp }} />
+                  Comprar en Amazon
                 </a>
                 {SHOW_BOOK_PRICES && (
                   <p className={`book-usd${b.usd ? '' : ' is-pending'}`} style={{ left: b.tx, top: 648 }}>

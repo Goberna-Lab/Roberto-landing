@@ -127,32 +127,31 @@
   color: var(--navy);
 }
 
+/* Botón amarillo de Amazon (como en la ficha de producto): compacto, con el ícono de la app */
 .m-book__buy {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  min-height: 48px;
+  min-height: 46px;
   margin-top: 14px;
-  padding: 0 18px;
-  border: 1px solid var(--gold);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--navy);
+  padding: 0 18px 0 11px;
+  border-radius: 6px;
+  background: #e3b74c;
+  font-size: 14px;
+  font-weight: 700;
+  color: #131313;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.12);
   -webkit-tap-highlight-color: transparent;
-  transition: background-color 0.25s ease-out, color 0.25s ease-out;
+  transition: background-color 0.2s ease-out;
 }
 
 .m-book__buy:active {
-  background: var(--navy);
-  color: var(--ivory);
+  background: #d7a93b;
 }
 
-.m-book__buy-logo {
-  width: 72px;
-  height: 22px;
-  translate: 0 3px;
+.m-book__buy-ico {
+  width: 24px;
+  height: 24px;
 }
 
 @media (max-width: 639.98px) {
