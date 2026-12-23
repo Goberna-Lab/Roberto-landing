@@ -23,8 +23,8 @@ export type Detail = {
   diameter: string
 }
 
-/** Precio único de todas las medallas, en dólares y sin «Antes» (pedido del 23-dic-2026). */
-export const MEDAL_PRICE = 50
+/** Precio único de medallas y placas, en dólares y sin «Antes» (pedido del 23-dic-2026). */
+export const PIECE_PRICE = 50
 
 const QUEMADAS = ['-Quemadas bombeadas']
 export const DETAILS: Detail[] = [

@@ -11,7 +11,7 @@ import { FinalCta, GoldDash, OtherPieces } from '../components/sections'
 import { PieceShine } from '../components/PieceShine'
 import { useLaptop } from '../viewport'
 import { irA } from '../routes'
-import { CRISTALES, DETAILS, MEDAL_PRICE, MEDALS, PLACAS, SPECS } from '../data/medallas'
+import { CRISTALES, DETAILS, PIECE_PRICE, MEDALS, PLACAS, SPECS } from '../data/medallas'
 import type { Detail, Piece } from '../data/medallas'
 import { SHOW_CATALOG } from '../data/contacto'
 import './Medallas.css'
@@ -79,7 +79,7 @@ function MedalPanel({ m }: { m: Detail }) {
       )}
       <Txt x={1075} y={306} s={m.size} lh={32} ls={32} c="var(--ink)">{m.diameter}</Txt>
       <Txt x={1293} y={316} w={600} s={31} lh={55} ls={32} c="var(--gold-2)">
-        <span style={{ fontSize: 22 }}>US$</span> {MEDAL_PRICE}
+        <span style={{ fontSize: 22 }}>US$</span> {PIECE_PRICE}
       </Txt>
 
       <VLine x={675.5} y={240} h={100} />
@@ -211,6 +211,9 @@ export function Medallas({ selected }: { selected?: number }) {
               </div>
               <Txt x={p.cx} y={788} w={600} s={17} lh={20} ls={140} up align="c" as="span" c="var(--navy)">{p.name}</Txt>
               <GoldDash cx={p.cx + 0.5} y={826} />
+              <Txt x={p.cx} y={878} w={600} s={26} lh={40} ls={32} align="c" as="span" c="var(--gold-2)">
+                <span style={{ fontSize: 18 }}>US$</span> {PIECE_PRICE}
+              </Txt>
             </Fragment>
           ))}
           <VLine x={709} y={440} h={214} />

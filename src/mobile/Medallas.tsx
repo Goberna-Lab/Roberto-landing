@@ -4,7 +4,7 @@ import icoMaterial from '../assets/icons/ico-material.svg?raw'
 import icoAcabado from '../assets/icons/ico-acabado.svg?raw'
 import icoDiametro from '../assets/icons/ico-diametro.svg?raw'
 import icoInversion from '../assets/icons/ico-inversion.svg?raw'
-import { CRISTALES, DETAILS, MEDAL_PRICE, MEDALS, PLACAS, SPECS } from '../data/medallas'
+import { CRISTALES, DETAILS, PIECE_PRICE, MEDALS, PLACAS, SPECS } from '../data/medallas'
 import { TW } from '../components/typewriter'
 import { Card, Category, CollectionHead, Gallery, SheetCta } from './catalog'
 import { Sheet } from './Sheet'
@@ -53,14 +53,14 @@ export function Medallas({ selected }: { selected?: number }) {
         <CollectionHead before="Colección de " gold="medallas" />
         <ul className="m-grid m-wrap">
           {MEDALS.map((m, i) => (
-            <Card key={m.img} img={m.img} name={DETAILS[i].name} meta={`US$ ${MEDAL_PRICE}`} delay={(i % 3) * 2.1} onOpen={() => openMedal(i + 1)} />
+            <Card key={m.img} img={m.img} name={DETAILS[i].name} meta={`US$ ${PIECE_PRICE}`} delay={(i % 3) * 2.1} onOpen={() => openMedal(i + 1)} />
           ))}
         </ul>
 
         <CollectionHead before="Placas de " gold="Distinción" />
         <ul className="m-grid m-wrap">
           {PLACAS.map((p, i) => (
-            <Card key={p.img} img={p.img} name={p.name} delay={i * 2.1} onOpen={() => setExtra({ kind: 'placa', i })} />
+            <Card key={p.img} img={p.img} name={p.name} meta={`US$ ${PIECE_PRICE}`} delay={i * 2.1} onOpen={() => setExtra({ kind: 'placa', i })} />
           ))}
         </ul>
       </section>
@@ -109,6 +109,16 @@ export function Medallas({ selected }: { selected?: number }) {
           />
           <h3 className="m-sheet__title">{flat(extra.kind === 'placa' ? PLACAS[extra.i].name : CRISTALES[extra.i].name)}</h3>
           <span className="m-rule" aria-hidden />
+          {extra.kind === 'placa' && (
+            <dl className="m-facts">
+              <div className="is-price">
+                <dt><Svg svg={icoInversion} className="m-facts__ico" />Inversión</dt>
+                <dd aria-label={`US$ ${PIECE_PRICE}`}>
+                  <strong aria-hidden><small>US$</small> {PIECE_PRICE}</strong>
+                </dd>
+              </div>
+            </dl>
+          )}
         </Sheet>
       )}
     </>
@@ -146,8 +156,8 @@ function MedalSheet({ n, onClose }: { n: number; onClose: () => void }) {
         </div>
         <div className="is-price">
           <dt><Svg svg={icoInversion} className="m-facts__ico" />Inversión</dt>
-          <dd aria-label={`US$ ${MEDAL_PRICE}`}>
-            <strong aria-hidden><small>US$</small> {MEDAL_PRICE}</strong>
+          <dd aria-label={`US$ ${PIECE_PRICE}`}>
+            <strong aria-hidden><small>US$</small> {PIECE_PRICE}</strong>
           </dd>
         </div>
       </dl>
