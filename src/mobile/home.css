@@ -357,10 +357,19 @@
 }
 
 .m-materia__nota {
-  margin-top: 12px;
-  font: 400 14px/1.4 var(--open);
-  text-align: right;
-  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  font: 600 17px/1.4 var(--open);
+  color: var(--navy);
+}
+
+.m-materia__nota::before {
+  content: '';
+  width: 36px;
+  height: 2px;
+  background: var(--gold);
 }
 
 .m-tile {

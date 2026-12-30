@@ -160,11 +160,21 @@
   scale: 1.1315;
 }
 
-/* Nota al pie de la grilla, alineada a su borde derecho */
+/* Nota al pie de la grilla: línea dorada y texto, desde su borde izquierdo */
 .materia__nota {
-  top: 1600px;
-  right: 85px;
-  font: 400 max(22px, var(--fsmin, 0px)) / 1.4 var(--open);
-  color: var(--ink);
+  top: 1606px;
+  left: 85px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font: 600 26px/1.4 var(--open);
+  color: var(--navy);
+}
+
+.materia__nota::before {
+  content: '';
+  width: 72px;
+  height: 2px;
+  background: var(--gold);
 }
 
