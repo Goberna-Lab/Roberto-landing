@@ -256,6 +256,7 @@ export function Home() {
             </div>
           )
         })}
+        <p className="abs materia__nota">Imágenes referenciales</p>
       </section>
 
       <FinalCta />

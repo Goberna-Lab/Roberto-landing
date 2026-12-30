@@ -207,6 +207,7 @@ export function Home() {
             </li>
           ))}
         </ul>
+        <p className="m-wrap m-materia__nota">Imágenes referenciales</p>
       </section>
 
       <FinalCta />

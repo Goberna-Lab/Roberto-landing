@@ -160,3 +160,11 @@
   scale: 1.1315;
 }
 
+/* Nota al pie de la grilla, alineada a su borde derecho */
+.materia__nota {
+  top: 1600px;
+  right: 85px;
+  font: 400 max(22px, var(--fsmin, 0px)) / 1.4 var(--open);
+  color: var(--ink);
+}
+

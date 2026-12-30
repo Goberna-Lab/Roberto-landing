@@ -356,6 +356,13 @@
   margin-top: 36px;
 }
 
+.m-materia__nota {
+  margin-top: 12px;
+  font: 400 14px/1.4 var(--open);
+  text-align: right;
+  color: var(--ink);
+}
+
 .m-tile {
   position: relative;
   display: block;
