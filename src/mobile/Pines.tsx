@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { asset } from '../asset'
 import { PINS, SPECS } from '../data/pines'
-import { Card, Category, CollectionHead, Gallery, SheetCta } from './catalog'
+import { Card, Category, CollectionHead, Gallery, SheetCta, Terms } from './catalog'
 import { Sheet } from './Sheet'
 import { CategoryHero, FinalCta, OtherPieces, Piece, Specs, Title } from './ui'
 import { flat } from './text'
@@ -36,13 +36,14 @@ export function Pines() {
       <FinalCta />
 
       {pin && open !== null && (
-        <Sheet label={flat(pin.name)} onClose={() => setOpen(null)} footer={<SheetCta name={flat(pin.name)} />}>
+        <Sheet label={flat(pin.name)} onClose={() => setOpen(null)} footer={<SheetCta name={flat(pin.name)} kind="este pin" />}>
           <p className="m-kicker is-gold">Pin seleccionado · {String(open + 1).padStart(2, '0')} / {String(PINS.length).padStart(2, '0')}</p>
           <Gallery label="Foto del pin" slides={[<Piece key="p" img={pin.img!} pedestal={false} className="is-live is-hero is-pin" />]} />
           <h3 className="m-sheet__title">{flat(pin.name)}</h3>
           <span className="m-rule" aria-hidden />
           <p className="m-sheet__sub">Especificaciones de la colección</p>
           <Specs specs={SPECS} />
+          <Terms />
         </Sheet>
       )}
     </>

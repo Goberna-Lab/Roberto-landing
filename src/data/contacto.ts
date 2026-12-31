@@ -18,5 +18,5 @@ export const whatsapp = (text: string) =>
 /** Botón flotante de WhatsApp y cierre de cada página. */
 export const WHATSAPP_URL = whatsapp('Hola, quiero más información de los productos de colección de Goberna.')
 
-/** «Solicitar información» de una pieza: WhatsApp con su nombre (pedido del 23-dic-2026). */
+/** Consulta de una pieza: WhatsApp con su nombre (pedido del 23-dic-2026). */
 export const askPiece = (name: string) => whatsapp(`Hola, quiero más información de la pieza «${name}».`)

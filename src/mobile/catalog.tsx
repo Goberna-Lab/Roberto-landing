@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { askPiece } from '../data/contacto'
+import { DELIVERY, SHIPPING } from '../data/medallas'
 import { Button, Kicker, Piece, Rule, Specs, Title } from './ui'
 import { flat } from './text'
 import './catalog.css'
@@ -90,7 +91,18 @@ export function Gallery({ slides, label }: { slides: ReactNode[]; label: string 
   )
 }
 
+/** Condiciones de compra comunes a las piezas (`includes`: qué trae la medalla). */
+export function Terms({ includes }: { includes?: string }) {
+  return (
+    <dl className="m-terms">
+      {includes && <div><dt>Incluye</dt><dd>{includes}</dd></div>}
+      <div><dt>Disponibilidad y entrega</dt><dd>{DELIVERY}</dd></div>
+      <div><dt>Envío</dt><dd>{SHIPPING}</dd></div>
+    </dl>
+  )
+}
+
 /** Llamada a la acción fija al pie de la ficha: consulta por WhatsApp con el nombre de la pieza. */
-export function SheetCta({ name }: { name: string }) {
-  return <Button href={askPiece(name)}>Solicitar información</Button>
+export function SheetCta({ name, kind }: { name: string; kind: 'esta medalla' | 'esta placa' | 'este reconocimiento' | 'este pin' }) {
+  return <Button href={askPiece(name)}>Consultar {kind} por WhatsApp</Button>
 }

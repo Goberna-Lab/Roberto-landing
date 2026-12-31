@@ -15,7 +15,7 @@ const TITLES: Record<Page, string> = {
   inicio: 'Goberna · Colección Institucional 2026',
   medallas: 'Medallas, placas y reconocimientos · Goberna',
   pines: 'Pines y piezas de identidad · Goberna',
-  biblioteca: 'Biblioteca Goberna · Libros y ediciones de colección',
+  biblioteca: 'Editorial Goberna · Libros',
 }
 
 /* Rutas (pantallas del XD). Viven en el historial, no en la dirección: ver routes.ts.

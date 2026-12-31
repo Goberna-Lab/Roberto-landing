@@ -2,13 +2,12 @@ import logo from '../assets/icons/logo.svg'
 import { Txt } from './ui'
 import './Header.css'
 
-/* Centros X y anchos de las zonas de clic ("Hor Nav") del XD */
+/* Categorías por su nombre (observaciones del 30-dic-2026). `cx`: centro del texto; `hit`: x y ancho de la zona de clic */
 const NAV = [
-  { label: 'Reconocer', href: '#/medallas', cx: 754, hit: [664, 180] },
-  { label: 'Pertenecer', href: '#/inicio/pines', cx: 946, hit: [852, 188] },
-  { label: 'Conocer', href: '#/biblioteca', cx: 1124, hit: [1047, 154] },
-  { label: 'Ediciones de colección', href: '#/biblioteca/ediciones', cx: 1377, hit: [1213, 328] },
-  { label: 'Contacto', href: '#contacto', cx: 1635, hit: [1554, 162] },
+  { label: 'Medallas y reconocimientos', href: '#/medallas', cx: 955, hit: [790, 330] },
+  { label: 'Pines distintivos', href: '#/pines', cx: 1240, hit: [1130, 220] },
+  { label: 'Editorial Goberna', href: '#/biblioteca', cx: 1480, hit: [1370, 220] },
+  { label: 'Contacto', href: '#contacto', cx: 1672, hit: [1602, 140] },
 ] as const
 
 export function Header({ opacity, active }: { opacity: number; active?: string }) {
@@ -26,7 +25,7 @@ export function Header({ opacity, active }: { opacity: number; active?: string }
               className={`header__link ${active === n.href ? 'is-active' : ''}`}
               style={{ left: n.hit[0], width: n.hit[1] }}
             >
-              <Txt x={n.cx - n.hit[0]} y={31} w={500} s={15} lh={19} ls={200} up align="c" as="span">
+              <Txt x={n.cx - n.hit[0]} y={31} w={500} s={18} lh={22} ls={20} align="c" as="span">
                 {n.label}
               </Txt>
             </a>

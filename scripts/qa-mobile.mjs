@@ -147,7 +147,7 @@ for (const w of [390, 320]) {
   check(!(await page.locator('.m-header.is-open').count()) && !(await htmlLocked(page)), 'menú: Escape lo cierra', 'menú: Escape no lo cierra')
   await page.locator('.m-burger').tap()
   await page.waitForTimeout(600)
-  await page.locator('.m-menu a', { hasText: 'Pines institucionales' }).tap()
+  await page.locator('.m-menu a', { hasText: 'Pines distintivos' }).tap()
   await page.waitForTimeout(600)
   check(
     (await enRuta(page, '#/pines')) && !(await page.locator('.m-header.is-open').count()) && (await page.locator('.m-coll.is-pins').count()),
@@ -156,10 +156,9 @@ for (const w of [390, 320]) {
   )
   await page.locator('.m-burger').tap()
   await page.waitForTimeout(600)
-  await page.locator('.m-menu a', { hasText: 'Packs y ediciones' }).tap()
+  await page.locator('.m-menu a', { hasText: 'Editorial Goberna' }).tap()
   await page.waitForTimeout(900)
-  const packsTop = await page.evaluate(() => document.getElementById('ediciones')?.getBoundingClientRect().top)
-  check((await enRuta(page, '#/biblioteca/ediciones')) && Math.abs(packsTop - 64) < 80, 'menú: lleva a la sección de ediciones', `menú: sección de ediciones (top ${packsTop})`)
+  check((await enRuta(page, '#/biblioteca')) && (await page.locator('.m-books').count()), 'menú: lleva a la Editorial', `menú: Editorial (${page.url()})`)
 
   // Ficha de medalla con ruta propia
   await page.goto(BASE + '#/medallas', { waitUntil: 'networkidle' })

@@ -4,9 +4,9 @@ import icoMaterial from '../assets/icons/ico-material.svg?raw'
 import icoAcabado from '../assets/icons/ico-acabado.svg?raw'
 import icoDiametro from '../assets/icons/ico-diametro.svg?raw'
 import icoInversion from '../assets/icons/ico-inversion.svg?raw'
-import { CRISTALES, DETAILS, PIECE_PRICE, MEDALS, PLACAS, SPECS } from '../data/medallas'
+import { CRISTALES, DETAILS, INCLUDES, PIECE_PRICE, MEDALS, PLACAS, SPECS } from '../data/medallas'
 import { TW } from '../components/typewriter'
-import { Card, Category, CollectionHead, Gallery, SheetCta } from './catalog'
+import { Card, Category, CollectionHead, Gallery, SheetCta, Terms } from './catalog'
 import { Sheet } from './Sheet'
 import { CategoryHero, FinalCta, OtherPieces, Piece, Rule, Svg, Title } from './ui'
 import { flat } from './text'
@@ -101,7 +101,7 @@ export function Medallas({ selected }: { selected?: number }) {
 
       {valid && <MedalSheet n={valid} onClose={closeMedal} />}
       {extra && (
-        <Sheet label={flat(extra.kind === 'placa' ? PLACAS[extra.i].name : CRISTALES[extra.i].name)} onClose={() => setExtra(null)} footer={<SheetCta name={flat(extra.kind === 'placa' ? PLACAS[extra.i].name : CRISTALES[extra.i].name)} />}>
+        <Sheet label={flat(extra.kind === 'placa' ? PLACAS[extra.i].name : CRISTALES[extra.i].name)} onClose={() => setExtra(null)} footer={<SheetCta name={flat(extra.kind === 'placa' ? PLACAS[extra.i].name : CRISTALES[extra.i].name)} kind={extra.kind === 'placa' ? 'esta placa' : 'este reconocimiento'} />}>
           <p className="m-kicker is-gold">{extra.kind === 'placa' ? 'Placas de distinción' : 'Excelencia en cristal'}</p>
           <Gallery
             label="Foto de la pieza"
@@ -119,6 +119,7 @@ export function Medallas({ selected }: { selected?: number }) {
               </div>
             </dl>
           )}
+          <Terms />
         </Sheet>
       )}
     </>
@@ -130,13 +131,16 @@ function MedalSheet({ n, onClose }: { n: number; onClose: () => void }) {
   const d = DETAILS[n - 1]
   const finish = (Array.isArray(d.finish) ? d.finish : [flat(d.finish)]).map((f) => f.replace(/^-/, ''))
   return (
-    <Sheet label={d.name} onClose={onClose} footer={<SheetCta name={d.name} />}>
+    <Sheet label={d.name} onClose={onClose} footer={<SheetCta name={d.name} kind="esta medalla" />}>
       <p className="m-kicker is-gold">Medalla seleccionada · {String(n).padStart(2, '0')} / {String(DETAILS.length).padStart(2, '0')}</p>
       <Gallery
         label={`Fotos de la ${d.name}`}
         slides={[
+          <figure key="case" className="m-gallery__case">
+            <img className="m-gallery__photo" src={d.detail} alt={`${d.name} en su estuche, con cinta`} decoding="async" />
+            {!d.realPhoto && <figcaption>Imagen referencial</figcaption>}
+          </figure>,
           <Piece key="medal" img={MEDALS[n - 1].img} pedestal={false} className="is-live is-hero" />,
-          <img key="case" className="m-gallery__photo" src={d.detail} alt={`${d.name} en su estuche`} decoding="async" />,
         ]}
       />
       <h3 className="m-sheet__title">{d.name}</h3>
@@ -161,6 +165,7 @@ function MedalSheet({ n, onClose }: { n: number; onClose: () => void }) {
           </dd>
         </div>
       </dl>
+      <Terms includes={INCLUDES} />
     </Sheet>
   )
 }

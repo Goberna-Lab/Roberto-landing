@@ -4,6 +4,7 @@ import { asset } from '../asset'
 import { HLine, Masked, Txt, VLine } from '../components/ui'
 import { FinalCta, GoldDash, OtherPieces } from '../components/sections'
 import { PINS, SPECS } from '../data/pines'
+import { DELIVERY, SHIPPING } from '../data/medallas'
 import './Medallas.css'
 
 /* Columnas del grid: x del pedestal (476px de ancho), igual que Medallas */
@@ -15,7 +16,7 @@ function PinCard({ p, x }: { p: (typeof PINS)[number]; x: number }) {
     <article className="medal" style={{ left: x - 10 }}>
       <img className="abs" src={asset('card-base.webp')} alt="" loading="lazy" style={{ left: 10, top: 49, width: 476, height: 477 }} />
       {p.img && <img className="abs medal__img" src={p.img} alt="" loading="lazy" style={{ left: 0, top: 0, width: 494, height: 390 }} />}
-      <Txt x={248 + (p.dx ?? 0)} y={485} w={600} s={17} lh={20} ls={140} up align="c" as="h3" className="medal__name">
+      <Txt x={248 + (p.dx ?? 0)} y={485} w={600} s={20} lh={25} ls={10} align="c" as="h3" className="medal__name">
         {p.name}
       </Txt>
       <GoldDash cx={248 + (p.dx ?? 0)} y={523} />
@@ -54,7 +55,7 @@ export function Pines() {
         {SPECS.map((s, k) => (
           <Fragment key={s.n}>
             <Txt x={1067} y={460 + 118 * k} w={600} s={18} lh={22} ls={140} c="var(--gold)">{s.n}</Txt>
-            <Txt x={1132} y={460 + 118 * k} w={600} s={16} lh={19} ls={140} up c="var(--navy)">{s.label}</Txt>
+            <Txt x={1132} y={460 + 118 * k} w={600} s={18} lh={22} ls={10} c="var(--navy)">{s.label}</Txt>
             <Txt x={1366} y={456 + 118 * k} s={18} lh={32} ls={32} c="var(--ink)">{s.value}</Txt>
           </Fragment>
         ))}
@@ -80,6 +81,7 @@ export function Pines() {
             <VLine x={1217} y={137} h={214} />
           </div>
         ))}
+        <p className="abs placas__terms is-pins">Disponibilidad y entrega: {DELIVERY}. Envío: {SHIPPING.toLowerCase()}.</p>
       </section>
 
       <OtherPieces height={346} cardsTop={80} />

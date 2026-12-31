@@ -14,7 +14,7 @@ import { Btn, HLine, Icon, TextIcon, Txt } from '../components/ui'
 import type { Box } from '../components/ui'
 import { FinalCta, OtherPieces } from '../components/sections'
 import { SHOW_CATALOG, WHATSAPP_URL } from '../data/contacto'
-import { BOOKS, COLLECTION_PEN, COLLECTION_USD, PACKS, PACK_BOOKS, SHOW_BOOK_PRICES, SHOW_EXCLUSIVE, SHOW_PACKS, VISIBLE, EDICIONES_AT, formatUsd } from '../data/biblioteca'
+import { BOOKS, BOOK_FORMAT, COLLECTION_PEN, COLLECTION_USD, PACKS, PACK_BOOKS, SHOW_BOOK_PRICES, SHOW_EXCLUSIVE, SHOW_PACKS, VISIBLE, EDICIONES_AT, formatUsd } from '../data/biblioteca'
 import type { EditorialPrice } from '../data/biblioteca'
 import './Biblioteca.css'
 
@@ -148,10 +148,10 @@ export function Biblioteca() {
 
       {/* ── 6 títulos ────────────────────────────────────────── */}
       {/* 1152 del XD + 40 de aire bajo el logo de Amazon (el carrusel baja 40) + aire bajo el botón de compra */}
-      <section id={EDICIONES_AT === 'libros' ? 'ediciones' : undefined} className="sec" style={{ height: SHOW_BOOK_PRICES ? 1252 : 1212, background: 'var(--ivory)' }}>
-        <Txt x={200} y={119} w={600} s={18} lh={22} ls={140} up c="var(--navy)">Biblioteca Goberna</Txt>
+      <section id={EDICIONES_AT === 'libros' ? 'ediciones' : undefined} className="sec" style={{ height: SHOW_BOOK_PRICES ? 1390 : 1350, background: 'var(--ivory)' }}>
+        <Txt x={200} y={119} w={600} s={18} lh={22} ls={140} up c="var(--navy)">Editorial Goberna</Txt>
         <Txt x={200} y={265} f="p" w={500} s={64} lh={71} c="var(--navy)" as="h2" className="tw-title">
-          <span className="it gold"><TW text={'6 Títulos.\n'} /></span>
+          <span className="it gold"><TW text={`${BOOKS.length} títulos.\n`} /></span>
           <TW text="Distintas perspectivas" />
         </Txt>
         <Txt x={1206} y={213} s={17} lh={32} ls={32} c="var(--ink)" width={514}>
@@ -169,29 +169,30 @@ export function Biblioteca() {
           <div className="books__track" style={{ translate: `${-(BOOKS[start].x - BOOKS[0].x)}px 0` }}>
             {BOOKS.map((b, i) => (
               <article key={b.img} className="book" style={{ left: b.x }}>
-                {/* Portada y título abren la edición física en Amazon; los hijos son absolutos
-                    respecto a .book, así que el enlace no mueve nada */}
+                {/* Portada y título abren la edición física en Amazon */}
                 <a
                   className="book__link" href={b.amazon} target="_blank" rel="noopener noreferrer"
-                  aria-label={`Comprar ${b.title.replace('\n', ' ')} en Amazon (se abre en una pestaña nueva)`}
+                  aria-label={`Comprar ${b.title} en Amazon (se abre en una pestaña nueva)`}
                 >
-                  <img className="abs" src={b.img} alt={b.title.replace('\n', ' ')} loading="lazy" style={{ left: 0, top: 0, width: b.w, height: 439 }} />
-                  <Txt x={b.tx} y={484} w={600} s={b.nSize ?? 16} lh={19} ls={140} c="var(--gold)">{String(i + 1).padStart(2, '0')}</Txt>
-                  <Txt x={b.tx} y={505} w={600} s={17} lh={28} ls={140} c="var(--navy)" width={b.titleW ?? 345} as="h3">{b.title}</Txt>
+                  <img className="abs" src={b.img} alt={b.title} loading="lazy" style={{ left: 0, top: 0, width: b.w, height: 439 }} />
                 </a>
-                {/* Compra directa de ese libro en Amazon y, debajo, su precio en dólares (oculto) */}
-                <a
-                  className="book-buy" href={b.amazon} target="_blank" rel="noopener noreferrer" style={{ left: b.tx, top: SHOW_BOOK_PRICES ? 582 : 596 }}
-                  aria-label={`Comprar ${b.title.replace('\n', ' ')} en Amazon (se abre en una pestaña nueva)`}
-                >
-                  <span className="book-buy__ico" aria-hidden dangerouslySetInnerHTML={{ __html: amazonApp }} />
-                  Comprar en Amazon
-                </a>
-                {SHOW_BOOK_PRICES && (
-                  <p className={`book-usd${b.usd ? '' : ' is-pending'}`} style={{ left: b.tx, top: 648 }}>
-                    {b.usd ? formatUsd(b.usd) : 'Precio en Amazon'}
-                  </p>
-                )}
+                <div className="book__info" style={{ left: b.tx }}>
+                  <p className="book__n">{String(i + 1).padStart(2, '0')}</p>
+                  <h3><a href={b.amazon} target="_blank" rel="noopener noreferrer" tabIndex={-1}>{b.title}</a></h3>
+                  <p className="book__desc">{b.desc}</p>
+                  <p className="book__format"><strong>Formato:</strong> {BOOK_FORMAT}</p>
+                  {/* Compra directa de ese libro en Amazon y, debajo, su precio en dólares (oculto) */}
+                  <a
+                    className="book-buy" href={b.amazon} target="_blank" rel="noopener noreferrer"
+                    aria-label={`Comprar ${b.title} en Amazon (se abre en una pestaña nueva)`}
+                  >
+                    <span className="book-buy__ico" aria-hidden dangerouslySetInnerHTML={{ __html: amazonApp }} />
+                    Comprar en Amazon
+                  </a>
+                  {SHOW_BOOK_PRICES && (
+                    <p className={`book-usd${b.usd ? '' : ' is-pending'}`}>{b.usd ? formatUsd(b.usd) : 'Precio en Amazon'}</p>
+                  )}
+                </div>
               </article>
             ))}
           </div>

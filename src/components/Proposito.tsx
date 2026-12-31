@@ -3,6 +3,7 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
 import { asset } from '../asset'
+import { PURPOSE } from '../data/proposito'
 import { HLine, Txt } from './ui'
 import './Proposito.css'
 
@@ -21,8 +22,8 @@ function Words({ text }: { text: string }) {
 /**
  * "El propósito" con revelado elegante al hacer scroll (sin fijar la sección):
  * la columna flota con un parallax mínimo y el contenido aparece en secuencia
- * — etiqueta → título que se "entinta" palabra por palabra → párrafo → línea
- * dorada → tres conceptos — con curvas suaves y desplazamientos cortos.
+ * — etiqueta → título que se "entinta" palabra por palabra → línea dorada →
+ * tres accesos a los productos — con curvas suaves y desplazamientos cortos.
  */
 export function Proposito() {
   const wrap = useRef<HTMLDivElement>(null)
@@ -51,7 +52,6 @@ export function Proposito() {
         // stagger solo aplican el estado inicial al primer elemento.
         gsap.set(q('.prop-kicker'), { autoAlpha: 0, x: -12 })
         gsap.set(q('.pw'), { opacity: 0.25 })
-        gsap.set(q('.prop-text'), { autoAlpha: 0, y: 12 })
         gsap.set(q('.prop-line'), { scaleX: 0 })
         gsap.set(q('.prop-tag'), { autoAlpha: 0, y: 10 })
 
@@ -63,7 +63,6 @@ export function Proposito() {
           })
           .to(q('.prop-kicker'), { autoAlpha: 1, x: 0, duration: 0.6 }, 0)
           .to(q('.pw'), { opacity: 1, duration: 0.5, stagger: 0.08, ease: 'none' }, 0.15)
-          .to(q('.prop-text'), { autoAlpha: 1, y: 0, duration: 0.8 }, '-=0.4')
           .to(q('.prop-line'), { scaleX: 1, duration: 1, ease: 'sine.inOut' }, '-=0.5')
           .to(q('.prop-tag'), { autoAlpha: 1, y: 0, duration: 0.6, stagger: 0.12 }, '-=0.6')
       })
@@ -73,7 +72,7 @@ export function Proposito() {
 
   return (
     <div ref={wrap} className="prop-wrap">
-    <section ref={root} id="proposito" className="sec" style={{ height: 900, background: 'var(--sand)' }}>
+    <section ref={root} id="proposito" className="sec" style={{ height: 780, background: 'var(--sand)' }}>
       <div
         className="bg prop-bg"
         style={{ left: 321, top: 0, width: 1599, height: 900, backgroundImage: `url(${asset('proposito.webp')})` }}
@@ -84,18 +83,22 @@ export function Proposito() {
         </Txt>
         <Txt x={427} y={297} f="p" w={700} s={46} lh={65} up c="var(--navy)" width={1066} as="h2">
           <span className="gold">
-            <Words text="Goberna reúne piezas para representar" />
+            <Words text={PURPOSE.gold} />
           </span>{' '}
-          <Words text="prestigio, distinción académica y un legado que trasciende el tiempo." />
+          <Words text={PURPOSE.rest} />
         </Txt>
-        <Txt x={428} y={512} s={22} lh={32} ls={32} c="var(--ink)" width={1065} className="prop-text">
-          GOBERNA reúne piezas creadas para representar los logros, identidad y conocimiento, convirtiendo los
-          momentos significativos en objetos con valor institucional.
-        </Txt>
-        <HLine x={427} y={636} w={1065} className="prop-line" />
-        <Txt x={428} y={715} s={16} lh={19} ls={140} up c="var(--navy)" className="prop-tag">Reconocimiento</Txt>
-        <Txt x={695} y={715} s={16} lh={19} ls={140} up c="var(--navy)" className="prop-tag">Identidad</Txt>
-        <Txt x={906} y={715} s={16} lh={19} ls={140} up c="var(--navy)" className="prop-tag">Conocimiento</Txt>
+        <HLine x={427} y={470} w={1140} className="prop-line" />
+        <ul className="prop-links">
+          {PURPOSE.links.map((l) => (
+            <li key={l.title} className="prop-tag">
+              <a href={l.href}>
+                <strong>{l.title}</strong>
+                <span>{l.text}</span>
+                <em>{l.cta} <i aria-hidden>→</i></em>
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
     </div>

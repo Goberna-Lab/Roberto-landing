@@ -5,15 +5,13 @@ import type { Page } from '../routes'
 import { useScrollLock } from './motion'
 import './header.css'
 
-/* Destinos reales del sitio; la etiqueta pequeña es la del menú de escritorio */
-const MENU: { href: string; kicker: string; label: string; page?: Page }[] = [
-  { href: '#/', kicker: 'Colección 2026', label: 'Inicio', page: 'inicio' },
-  { href: '#/medallas', kicker: 'Reconocer', label: 'Medallas y reconocimientos', page: 'medallas' },
-  { href: '#/pines', kicker: 'Pertenecer', label: 'Pines institucionales', page: 'pines' },
-  { href: '#/inicio/diplomas', kicker: 'Distinción', label: 'Portadiplomas' },
-  { href: '#/biblioteca', kicker: 'Conocer', label: 'Biblioteca Goberna', page: 'biblioteca' },
-  { href: '#/biblioteca/ediciones', kicker: 'Ediciones de colección', label: 'Packs y ediciones' },
-  { href: '#contacto', kicker: 'Contacto', label: 'Solicitar información' },
+/* Las mismas categorías que el menú de escritorio */
+const MENU: { href: string; label: string; page?: Page }[] = [
+  { href: '#/', label: 'Inicio', page: 'inicio' },
+  { href: '#/medallas', label: 'Medallas y reconocimientos', page: 'medallas' },
+  { href: '#/pines', label: 'Pines distintivos', page: 'pines' },
+  { href: '#/biblioteca', label: 'Editorial Goberna', page: 'biblioteca' },
+  { href: '#contacto', label: 'Contacto' },
 ]
 
 /**
@@ -63,7 +61,6 @@ export function Header({ page }: { page: Page }) {
             {MENU.map((m, i) => (
               <li key={m.href} style={{ ['--i' as string]: i }}>
                 <a href={m.href} onClick={() => setOpen(false)} aria-current={m.page === page ? 'page' : undefined}>
-                  <span className="m-menu__kicker">{m.kicker}</span>
                   <span className="m-menu__label">{m.label}</span>
                 </a>
               </li>

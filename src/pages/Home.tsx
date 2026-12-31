@@ -168,9 +168,6 @@ export function Home() {
         </div>
       </section>
 
-      {/* ── El propósito (animado al hacer scroll) ──────────── */}
-      <Proposito />
-
       {/* ── Universos de la colección ────────────────────────── */}
       <div id="universos">
         <Universe
@@ -202,6 +199,9 @@ export function Home() {
         sub="Libros, packs y ediciones premium" subX={1028} subY={436.8} subW={638}
         linkX={1028} linkY={530.5} href="#/biblioteca" cover
       />
+
+      {/* ── El propósito (animado al hacer scroll) ──────────── */}
+      <Proposito />
 
       {/* ── Esenciales Goberna ───────────────────────────────── */}
       <section id="esenciales" className="sec esenciales" style={{ height: 1308, background: 'var(--navy)' }}>

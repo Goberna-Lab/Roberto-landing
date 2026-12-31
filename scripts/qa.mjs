@@ -11,7 +11,7 @@ import fs from 'node:fs'
 const W = +(process.argv[2] ?? 1920)
 const H = +(process.argv[3] ?? 1080)
 const SHOTS = process.argv.includes('--shots')
-const BASE = 'http://localhost:5173/'
+const BASE = process.env.BASE ?? 'http://localhost:5173/'
 const PAGES = [
   { name: 'home', route: '' },
   { name: 'medallas', route: '#/medallas' },

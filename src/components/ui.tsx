@@ -186,7 +186,7 @@ export function MiniLink({ x, y, big, href, external, label, children }: {
       {big ? (
         <Txt x={0} y={15} w={600} s={13} lh={16} ls={140} up as="span">{arrow}</Txt>
       ) : (
-        <Txt x={0} y={10} w={600} s={9} lh={11} ls={140} up as="span">{arrow}</Txt>
+        <Txt x={0} y={10} w={600} s={13} lh={16} as="span">{arrow}</Txt>
       )}
     </a>
   )
@@ -238,7 +238,7 @@ export function Btn({ x, y, variant, href, small, darkText, label: customLabel, 
       {small ? (
         <Txt x={textX} y={baseY} w={600} s={9} lh={11} ls={60} up as="span">{content}</Txt>
       ) : (
-        <Txt x={textX} y={baseY} w={600} s={14} lh={18} ls={60} up as="span">{content}</Txt>
+        <Txt x={textX} y={baseY} w={600} s={17} lh={21} ls={10} as="span">{content}</Txt>
       )}
     </a>
   )

@@ -205,9 +205,7 @@
   gap: 12px;
   min-height: 54px;
   padding: 0 22px;
-  font: 600 12px/1.2 var(--mont);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font: 600 15px/1.25 var(--mont);
   text-align: center;
   transition: background-color 0.25s ease-out, color 0.25s ease-out, scale 0.15s ease-out;
 }
@@ -408,9 +406,7 @@
 .m-specs dt {
   display: flex;
   align-items: baseline;
-  font: 600 11.5px/1.5 var(--mont);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font: 600 14px/1.5 var(--mont);
   color: var(--navy);
 }
 
@@ -495,9 +491,7 @@
 
 .m-other__more {
   margin-top: 4px;
-  font: 600 10px/1.4 var(--mont);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font: 600 13px/1.4 var(--mont);
   color: var(--gold);
 }
 
@@ -528,7 +522,7 @@
 
 .m-final__body {
   position: relative;
-  margin-top: -56px;
+  margin-top: -24px;
   padding-bottom: 56px;
 }
 

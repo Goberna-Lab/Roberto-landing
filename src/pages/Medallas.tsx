@@ -9,9 +9,8 @@ import icoInversion from '../assets/icons/ico-inversion.svg?raw'
 import { Btn, HLine, Icon, Masked, Txt, VLine } from '../components/ui'
 import { FinalCta, GoldDash, OtherPieces } from '../components/sections'
 import { PieceShine } from '../components/PieceShine'
-import { useLaptop } from '../viewport'
 import { irA } from '../routes'
-import { CRISTALES, DETAILS, PIECE_PRICE, MEDALS, PLACAS, SPECS } from '../data/medallas'
+import { CRISTALES, DELIVERY, DETAILS, INCLUDES, PIECE_PRICE, SHIPPING, MEDALS, PLACAS, SPECS } from '../data/medallas'
 import type { Detail, Piece } from '../data/medallas'
 import { SHOW_CATALOG, askPiece } from '../data/contacto'
 import './Medallas.css'
@@ -27,7 +26,7 @@ function MedalCard({ m, x, selected, expanded, delay, onSelect }: { m: Piece; x:
       <img className="abs" src={asset('card-base.webp')} alt="" loading="lazy" style={{ left: 10, top: 49, width: 476, height: 477 }} />
       <img className="abs medal__img" src={m.img} alt="" loading="lazy" style={{ left: 0, top: 0, width: 494, height: 390 }} />
       <PieceShine src={m.img} delay={delay} className="medal__img" style={{ left: 0, top: 0, width: 494, height: 390 }} />
-      <Txt x={248 + m.dx} y={485.5} w={600} s={17} lh={20} ls={140} up align="c" as="span" className="medal__name">
+      <Txt x={248 + m.dx} y={485.5} w={600} s={20} lh={25} ls={10} align="c" as="span" className="medal__name">
         {expanded ? (m.openName ?? m.name) : m.name}
       </Txt>
       <GoldDash cx={248 + m.dx + (m.dashDx ?? 0.5)} y={522.5} />
@@ -48,14 +47,14 @@ function MedalCard({ m, x, selected, expanded, delay, onSelect }: { m: Piece; x:
 }
 
 function MedalPanel({ m }: { m: Detail }) {
-  const laptop = useLaptop()
   // Acabado en varias líneas: la columna empieza más a la izquierda (x 731.5)
   const lines = Array.isArray(m.finish)
   const fx = lines ? 731.5 : 765
   return (
     <div className="medal-panel">
       <Txt x={80} y={65} s={16} lh={19} ls={140} up c="var(--gold)">Medalla seleccionada</Txt>
-      <img className="abs" src={m.detail} alt="" style={{ left: 42, top: 94, width: 313, height: 373, objectFit: 'contain' }} />
+      <img className="abs medal-panel__photo" src={m.detail} alt={`${m.name} en su estuche, con cinta`} style={{ left: 80, top: 94, width: 300, height: 404 }} />
+      {!m.realPhoto && <p className="abs medal-panel__note">Imagen referencial</p>}
       <Txt x={429} y={138} f="p" w={600} s={m.nameSize ?? 44} lh={71} as="h3">{m.name}</Txt>
       <HLine x={429} y={171} w={64} h={2} c="#9f7d48" />
 
@@ -64,20 +63,20 @@ function MedalPanel({ m }: { m: Detail }) {
       <Icon svg={icoDiametro} box={[1045, 252.8, 20, 20]} className="medal-panel__ico" />
       <Icon svg={icoInversion} box={[1263, 256.2, 20, 13.8]} className="medal-panel__ico" />
 
-      <Txt x={495} y={268} w={600} s={16} lh={19} ls={140} up>Materiales</Txt>
-      <Txt x={fx} y={269} w={600} s={16} lh={19} ls={140} up>Acabado</Txt>
-      <Txt x={1075} y={269} w={600} s={16} lh={19} ls={140} up>Diámetro</Txt>
-      <Txt x={1293} y={269} w={600} s={16} lh={19} ls={140} up>Inversión</Txt>
+      <Txt x={495} y={268} w={600} s={18} lh={22} ls={10}>Materiales</Txt>
+      <Txt x={fx} y={269} w={600} s={18} lh={22} ls={10}>Acabado</Txt>
+      <Txt x={1075} y={269} w={600} s={18} lh={22} ls={10}>Diámetro</Txt>
+      <Txt x={1293} y={269} w={600} s={18} lh={22} ls={10}>Inversión</Txt>
 
-      <Txt x={495} y={305} s={m.size} lh={32} ls={32} c="var(--ink)">{m.material}</Txt>
+      <Txt x={495} y={305} s={17} lh={32} c="var(--ink)">{m.material}</Txt>
       {lines ? (
         (m.finish as string[]).map((t, i) => (
-          <Txt key={t} x={fx} y={306 + 23 * i} s={m.size} lh={32} ls={32} c="var(--ink)">{t}</Txt>
+          <Txt key={t} x={fx} y={306 + 23 * i} s={17} lh={32} c="var(--ink)">{t.replace(/^-/, '')}</Txt>
         ))
       ) : (
-        <Txt x={fx} y={306} s={m.size} lh={32} ls={32} c="var(--ink)">{m.finish}</Txt>
+        <Txt x={fx} y={306} s={17} lh={32} c="var(--ink)">{m.finish}</Txt>
       )}
-      <Txt x={1075} y={306} s={m.size} lh={32} ls={32} c="var(--ink)">{m.diameter}</Txt>
+      <Txt x={1075} y={306} s={17} lh={32} c="var(--ink)">{m.diameter}</Txt>
       <Txt x={1293} y={316} w={600} s={31} lh={55} ls={32} c="var(--gold-2)">
         <span style={{ fontSize: 22 }}>US$</span> {PIECE_PRICE}
       </Txt>
@@ -86,9 +85,18 @@ function MedalPanel({ m }: { m: Detail }) {
       <VLine x={1005.5} y={240} h={100} />
       <VLine x={1223.5} y={240} h={100} />
 
-      {/* En laptop los botones del XD (9px) serían ilegibles: se usan los de tamaño normal */}
-      <Btn x={430} y={laptop ? 367 : 381} variant="solid" small={!laptop} href={askPiece(m.name)} />
-      {SHOW_CATALOG && <Btn x={laptop ? 804 : 681} y={laptop ? 367 : 381} variant="outline" small={!laptop} darkText href="#contacto" />}
+      {/* Condiciones de compra (observaciones del 30-dic-2026) */}
+      <dl className="medal-panel__terms">
+        <div><dt>Incluye</dt><dd>{INCLUDES}</dd></div>
+        <div><dt>Disponibilidad y entrega</dt><dd>{DELIVERY}</dd></div>
+        <div><dt>Envío</dt><dd>{SHIPPING}</dd></div>
+      </dl>
+
+      <Btn
+        x={430} y={486} variant="solid" href={askPiece(m.name)} label="Consultar esta medalla por WhatsApp"
+        size={{ w: 500, h: 64, textX: 40, baseY: 38, ico: [440, 24, 18.7, 15.6] }}
+      />
+      {SHOW_CATALOG && <Btn x={900} y={482} variant="outline" darkText href="#contacto" />}
     </div>
   )
 }
@@ -151,7 +159,7 @@ export function Medallas({ selected }: { selected?: number }) {
         {SPECS.map((s, k) => (
           <Fragment key={s.n}>
             <Txt x={1067} y={460 + 118 * k} w={600} s={18} lh={22} ls={140} c="var(--gold)">{s.n}</Txt>
-            <Txt x={1132} y={460 + 118 * k} w={600} s={16} lh={19} ls={140} up c="var(--navy)">{s.label}</Txt>
+            <Txt x={1132} y={460 + 118 * k} w={600} s={18} lh={22} ls={10} c="var(--navy)">{s.label}</Txt>
             <Txt x={1366} y={456 + 118 * k} s={18} lh={32} ls={32} c="var(--ink)">{s.value}</Txt>
           </Fragment>
         ))}
@@ -209,13 +217,14 @@ export function Medallas({ selected }: { selected?: number }) {
               <div className="abs masked" style={{ left: p.mask, top: 294, width: 427, height: 406, pointerEvents: 'none' }} aria-hidden>
                 <PieceShine src={p.img} delay={i * 2.1} style={{ left: p.x - p.mask, top: -15, width: 534, height: 421 }} />
               </div>
-              <Txt x={p.cx} y={788} w={600} s={17} lh={20} ls={140} up align="c" as="span" c="var(--navy)">{p.name}</Txt>
+              <Txt x={p.cx} y={788} w={600} s={20} lh={25} ls={10} align="c" as="span" c="var(--navy)">{p.name}</Txt>
               <GoldDash cx={p.cx + 0.5} y={826} />
               <Txt x={p.cx} y={878} w={600} s={26} lh={40} ls={32} align="c" as="span" c="var(--gold-2)">
                 <span style={{ fontSize: 18 }}>US$</span> {PIECE_PRICE}
               </Txt>
             </Fragment>
           ))}
+          <p className="abs placas__terms">Disponibilidad y entrega: {DELIVERY}. Envío: {SHIPPING.toLowerCase()}.</p>
           <VLine x={709} y={440} h={214} />
           <VLine x={1217} y={440} h={214} />
         </div>

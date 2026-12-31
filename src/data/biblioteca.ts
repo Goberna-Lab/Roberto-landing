@@ -28,8 +28,14 @@ const BOOK_SLOTS = [1, 457, 899, 1341, 1797, 2239, 2679.6, 3122.2, 3564.8]
 /** Precio en soles del Manual de Inteligencia (libro y pack «Edición Individual»). */
 const PRICE_INTELIGENCIA: EditorialPrice = { promo: 120, normal: 140 }
 
+/** Formato de todos los enlaces `amazon` (edición física). */
+export const BOOK_FORMAT = 'Libro físico'
+
 type Book = {
-  title: string; img: string; w: number; tx: number; price?: EditorialPrice; usd?: number; amazon: string
+  title: string
+  /** resumen breve, a partir de la ficha del libro en la tienda de grupogoberna.com */
+  desc: string
+  img: string; w: number; tx: number; price?: EditorialPrice; usd?: number; amazon: string
   /** tamaño del número (el XD lo da en 15 para War Room) */
   nSize?: number
   /** ancho de la caja del título (los títulos largos de PSYOPS van en 364) */
@@ -42,15 +48,15 @@ type Book = {
  * orden (`BOOK_SLOTS`), así que reordenar es mover la fila.
  */
 const BOOK_LIST: Book[] = [
-  { title: 'MANUAL DE OPERACIONES\nPSICOLÓGICAS · EDICIÓN II', img: asset('libro-09.webp'), w: 316, tx: 15, titleW: 364, amazon: 'https://www.amazon.com/dp/B0HWGMG637' },
-  { title: 'MANUAL DE INTELIGENCIA Y\nCONTRA INTELIGENCIA', img: asset('libro-08.webp'), w: 316.5, tx: 21.8, price: PRICE_INTELIGENCIA, usd: 35.07, amazon: 'https://www.amazon.com/dp/6124885050' },
-  { title: 'EL PODER DE LA ORATORIA E\nIMAGEN POLÍTICA', img: asset('libro-01.webp'), w: 317, tx: 12, price: { promo: 120, normal: 140 }, usd: 35.19, amazon: 'https://www.amazon.com/dp/6124885069' },
-  { title: 'LAWFARE GUERRA JURÍDICA EN LA POLÍTICA', img: asset('libro-02.webp'), w: 316, tx: 13, price: { promo: 90, normal: 120 }, usd: 21.85, amazon: 'https://www.amazon.com/dp/612488500X' },
-  { title: 'GUERRA ELECTORAL-EL PODER EN LAS SOMBRAS', img: asset('libro-03.webp'), w: 316, tx: 13, price: { promo: 100, normal: 120 }, usd: 25.96, amazon: 'https://www.amazon.com/dp/6124885018' },
-  { title: 'MANUAL DEL CONSULTOR\nPOLÍTICO', img: asset('libro-04.webp'), w: 315, tx: 13, price: { promo: 100, normal: 120 }, usd: 22.83, amazon: 'https://www.amazon.com/dp/6124807521' },
-  { title: 'MÁQUINA\nELECTORAL', img: asset('libro-05.webp'), w: 316, tx: 15, usd: 26.62, amazon: 'https://www.amazon.com/dp/6124807556' },
-  { title: 'MANUAL DE OPERACIONES\nPSICOLÓGICAS Y PSICOSOCIALES', img: asset('libro-06.webp'), w: 315, tx: 17, titleW: 364, usd: 25.96, amazon: 'https://www.amazon.com/dp/6124885026' },
-  { title: 'WAR ROOM EN CAMPAÑAS\nELECTORALES', img: asset('libro-07.webp'), w: 316.5, tx: 22.4, nSize: 15, price: { promo: 90, normal: 120 }, usd: 21.89, amazon: 'https://www.amazon.com/dp/6124807564' },
+  { title: 'Manual de Operaciones Psicológicas · Edición II', desc: 'Libro teórico-práctico para comprender y aplicar las operaciones psicológicas en política, gobierno y empresa.', img: asset('libro-09.webp'), w: 316, tx: 15, titleW: 364, amazon: 'https://www.amazon.com/dp/B0HWGMG637' },
+  { title: 'Manual de Inteligencia y Contrainteligencia', desc: 'HUMINT, OSINT, SOCMINT y operaciones clandestinas, con casos históricos y preguntas por capítulo.', img: asset('libro-08.webp'), w: 316.5, tx: 21.8, price: PRICE_INTELIGENCIA, usd: 35.07, amazon: 'https://www.amazon.com/dp/6124885050' },
+  { title: 'El Poder de la Oratoria e Imagen Política', desc: 'Guía para formar al candidato: mensaje, imagen, oratoria, persuasión y debate, en siete capítulos.', img: asset('libro-01.webp'), w: 317, tx: 12, price: { promo: 120, normal: 140 }, usd: 35.19, amazon: 'https://www.amazon.com/dp/6124885069' },
+  { title: 'Lawfare: Guerra Jurídica en la Política', desc: 'Qué es el lawfare, cómo opera y cómo defenderse de él, con análisis de casos.', img: asset('libro-02.webp'), w: 316, tx: 13, price: { promo: 90, normal: 120 }, usd: 21.85, amazon: 'https://www.amazon.com/dp/612488500X' },
+  { title: 'Guerra Electoral: El Poder en las Sombras', desc: 'Inteligencia y contrainteligencia en campaña: espionaje, desinformación y defensa ante ataques.', img: asset('libro-03.webp'), w: 316, tx: 13, price: { promo: 100, normal: 120 }, usd: 25.96, amazon: 'https://www.amazon.com/dp/6124885018' },
+  { title: 'Manual del Consultor Político', desc: 'Guía práctica de campañas electorales: organización, comunicación, estrategia e inteligencia política.', img: asset('libro-04.webp'), w: 315, tx: 13, price: { promo: 100, normal: 120 }, usd: 22.83, amazon: 'https://www.amazon.com/dp/6124807521' },
+  { title: 'Máquina Electoral', desc: 'Cómo convertir un partido en una organización que gana elecciones: estrategia, territorio y narrativa.', img: asset('libro-05.webp'), w: 316, tx: 15, usd: 26.62, amazon: 'https://www.amazon.com/dp/6124807556' },
+  { title: 'Manual de Operaciones Psicológicas y Psicosociales', desc: 'Fundamentos, métodos y casos de las operaciones psicológicas en campañas, gobierno y empresa.', img: asset('libro-06.webp'), w: 315, tx: 17, titleW: 364, usd: 25.96, amazon: 'https://www.amazon.com/dp/6124885026' },
+  { title: 'War Room en Campañas Electorales', desc: 'Cómo organizar e instalar el cuarto de guerra de una campaña, paso a paso y con análisis de casos.', img: asset('libro-07.webp'), w: 316.5, tx: 22.4, nSize: 15, price: { promo: 90, normal: 120 }, usd: 21.89, amazon: 'https://www.amazon.com/dp/6124807564' },
 ]
 
 export const BOOKS = BOOK_LIST.map((b, i) => ({ ...b, x: BOOK_SLOTS[i] }))

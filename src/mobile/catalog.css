@@ -99,9 +99,7 @@
 /* El pedestal deja aire transparente debajo: el nombre sube a su base */
 .m-card__name {
   margin-top: -12%;
-  font: 600 11px/1.45 var(--mont);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font: 600 14px/1.35 var(--mont);
   text-wrap: balance;
   transition: color 0.25s ease-out;
 }
@@ -133,9 +131,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 10px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: 13px;
   color: var(--navy);
 }
 
@@ -252,6 +248,41 @@
   object-fit: contain;
 }
 
+.m-gallery__case {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  justify-items: center;
+  gap: 6px;
+  height: 100%;
+  min-height: 0;
+}
+
+.m-gallery__case .m-gallery__photo {
+  min-height: 0;
+  border-radius: 10px;
+}
+
+.m-gallery__case figcaption {
+  font: 400 12px/1.3 var(--open);
+  color: #5f5b4f;
+}
+
+/* Condiciones de compra */
+.m-terms > div {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.m-terms dt {
+  font: 600 14px/1.4 var(--mont);
+}
+
+.m-terms dd {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
 .m-piece.is-hero {
   width: 100%;
 }
@@ -307,9 +338,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  font: 600 10.5px/1.3 var(--mont);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font: 600 14px/1.3 var(--mont);
 }
 
 .m-facts__ico {

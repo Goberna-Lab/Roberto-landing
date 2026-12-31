@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import { chromium } from 'playwright'
 
-const base = 'http://localhost:5173/'
+const base = process.env.BASE ?? 'http://localhost:5173/'
 const viewports = [{ width: 1920, height: 1080 }, { width: 1366, height: 620 }]
 const columns = [212, 713, 1226]
 const centers = [[443, 960, 1473], [459, 961, 1473], [459, 960, 1473]]
@@ -47,7 +47,7 @@ async function measure(page) {
 
 async function verifyLayout(page, expanded) {
   const layout = await measure(page)
-  const rowTops = expanded ? [2029, 3167, 3757] : [2029, 2619, 3209]
+  const rowTops = expanded ? [2029, 3267, 3857] : [2029, 2619, 3209]
   assert.equal(layout.overflow, 0, 'La página no debe tener scroll horizontal')
   assert.equal(layout.rows.length, 3)
   for (const [rowIndex, row] of layout.rows.entries()) {
@@ -64,7 +64,7 @@ async function verifyLayout(page, expanded) {
       near(card.base.width, 476, `${label}, ancho del pedestal`)
       near(card.base.height, 477, `${label}, alto del pedestal`)
       near(card.center, centers[rowIndex][columnIndex] + shift, `${label}, centro del título`)
-      near(card.baseline, rowTops[rowIndex] + 485.5, `${label}, línea base`, 1 / layout.scale)
+      near(card.baseline, rowTops[rowIndex] + 484, `${label}, línea base`, 1 / layout.scale)
       near(card.dash.x, dashes[rowIndex][columnIndex] + shift, `${label}, raya X`)
       near(card.dash.y, rowTops[rowIndex] + 521.5, `${label}, raya Y`)
       near(card.dash.width, 64, `${label}, ancho de raya`)

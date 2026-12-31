@@ -116,17 +116,8 @@
   border-bottom: 1px solid var(--line-dark);
 }
 
-.m-menu__kicker {
-  display: block;
-  font: 600 10px/1.4 var(--mont);
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--gold);
-}
-
 .m-menu__label {
   display: block;
-  margin-top: 4px;
   font: 500 clamp(21px, 6.2vw, 30px) / 1.2 var(--play);
   color: var(--cream);
   transition: color 0.25s ease-out;

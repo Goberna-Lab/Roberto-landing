@@ -72,7 +72,7 @@ try {
       try {
         const errors = []
         page.on('pageerror', error => errors.push(error.message))
-        await page.goto('http://localhost:5173/#/biblioteca', { waitUntil: 'networkidle' })
+        await page.goto((process.env.BASE ?? 'http://localhost:5173/') + '#/biblioteca', { waitUntil: 'networkidle' })
         await page.evaluate(() => document.fonts.ready)
         const books = page.locator('.book')
         assert.equal(await books.count(), bookPrices.length)

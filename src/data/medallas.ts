@@ -11,7 +11,10 @@ export const SPECS = [
  * Fichas de las 9 medallas (pantalla 7 del XD, "Medalla seleccionada"), textos
  * tal cual el XD. `size`: tamaño de los valores. `finish` en varias líneas =
  * textos separados 23px en el XD; entonces la columna "Acabado" se corre a la
- * izquierda (`finishX`). Las fichas 3, 6 y 8 usan en el XD la imagen de la 1.ª.
+ * izquierda (`finishX`).
+ * `detail`: la medalla en su estuche con cinta (observaciones del 30-dic-2026).
+ * La 1 es foto real (`realPhoto`); las demás son montajes sobre el mismo estuche
+ * y llevan el aviso «Imagen referencial». Las caras de la 5 y la 8 son reales.
  */
 export type Detail = {
   name: string
@@ -21,22 +24,31 @@ export type Detail = {
   finish: string | string[]
   size: number
   diameter: string
+  realPhoto?: boolean
 }
 
 /** Precio único de medallas y placas, en dólares y sin «Antes» (pedido del 23-dic-2026). */
 export const PIECE_PRICE = 50
 
+/*
+ * Condiciones de compra (observaciones del catálogo, 30-dic-2026).
+ * PENDIENTE de confirmar con ventas antes de publicar: plazo y envío.
+ */
+export const INCLUDES = 'Estuche y cinta'
+export const DELIVERY = '15 días hábiles'
+export const SHIPPING = 'Se cotiza aparte, según el país de destino'
+
 const QUEMADAS = ['-Quemadas bombeadas']
 export const DETAILS: Detail[] = [
-  { name: 'Medalla del Asesor Presidencial', detail: asset('medalla-detalle.webp'), material: 'Bronce de 1/16', finish: 'Bombeados bañados\nen oro', size: 16, diameter: '8 CM' },
-  { name: 'Medalla del Arquitecto de Poder Político', detail: asset('ficha-2.webp'), material: 'Bronce de 1/16', finish: ['-Bombeados bañados en níquel', '-Cinta azul y blanco'], size: 15, diameter: '8 CM' },
-  { name: 'Medalla del Maestro de Estrategias Globales', detail: asset('medalla-detalle.webp'), material: 'Bronce de 1/16', finish: ['-Quemadas bombeadas', '-Cinta azul y blanco'], size: 15, diameter: '8 CM' },
-  { name: 'Medalla del Asesor Estratégico en Criminología', detail: asset('ficha-4.webp'), material: 'Bronce de 1/16', finish: QUEMADAS, size: 15, diameter: '8 CM' },
-  { name: 'Medalla del Consultor Político Internacional', detail: asset('ficha-5.webp'), material: 'Bronce de 1/16', finish: QUEMADAS, size: 15, diameter: '8 CM' },
-  { name: 'Medalla del Orador Político', detail: asset('medalla-detalle.webp'), material: 'Bronce de 1/16', finish: QUEMADAS, size: 15, diameter: '8 CM' },
-  { name: 'Medalla del Asesor Especializado en OSINT y SOCMINT', nameSize: 38, detail: asset('ficha-7.webp'), material: 'Bronce de 1/16', finish: QUEMADAS, size: 15, diameter: '8 CM' },
-  { name: 'Medalla del Asesor Estratégico PSYOPS', detail: asset('medalla-detalle.webp'), material: 'Bronce de 1/16', finish: QUEMADAS, size: 15, diameter: '8 CM' },
-  { name: 'Medalla del Analista de Inteligencia', detail: asset('ficha-9.webp'), material: 'Bronce de 1/16', finish: QUEMADAS, size: 15, diameter: '8 CM' },
+  { name: 'Medalla del Asesor Presidencial', detail: asset('estuche-1.webp'), material: 'Bronce de 1/16', finish: 'Bombeados bañados\nen oro', size: 16, diameter: '8 CM', realPhoto: true },
+  { name: 'Medalla del Arquitecto de Poder Político', detail: asset('estuche-2.webp'), material: 'Bronce de 1/16', finish: ['-Bombeados bañados en níquel', '-Cinta azul y blanco'], size: 15, diameter: '8 CM' },
+  { name: 'Medalla del Maestro de Estrategias Globales', detail: asset('estuche-3.webp'), material: 'Bronce de 1/16', finish: ['-Quemadas bombeadas', '-Cinta azul y blanco'], size: 15, diameter: '8 CM' },
+  { name: 'Medalla del Asesor Estratégico en Criminología', detail: asset('estuche-4.webp'), material: 'Bronce de 1/16', finish: QUEMADAS, size: 15, diameter: '8 CM' },
+  { name: 'Medalla del Consultor Político Internacional', detail: asset('estuche-5.webp'), material: 'Bronce de 1/16', finish: QUEMADAS, size: 15, diameter: '8 CM' },
+  { name: 'Medalla del Orador Político', detail: asset('estuche-6.webp'), material: 'Bronce de 1/16', finish: QUEMADAS, size: 15, diameter: '8 CM' },
+  { name: 'Medalla del Asesor Especializado en OSINT y SOCMINT', nameSize: 38, detail: asset('estuche-7.webp'), material: 'Bronce de 1/16', finish: QUEMADAS, size: 15, diameter: '8 CM' },
+  { name: 'Medalla del Asesor Estratégico PSYOPS', detail: asset('estuche-8.webp'), material: 'Bronce de 1/16', finish: QUEMADAS, size: 15, diameter: '8 CM' },
+  { name: 'Medalla del Analista de Inteligencia', detail: asset('estuche-9.webp'), material: 'Bronce de 1/16', finish: QUEMADAS, size: 15, diameter: '8 CM' },
 ]
 
 /*

@@ -7,7 +7,7 @@ import whatsapp from '../assets/icons/whatsapp.svg?raw'
 import download from '../assets/icons/btn-download.svg?raw'
 import amazon from '../assets/icons/amazon.svg?raw'
 import amazonApp from '../assets/icons/amazon-app.svg?raw'
-import { BOOKS, COLLECTION_PEN, COLLECTION_USD, PACKS, PACK_BOOKS, SHOW_BOOK_PRICES, SHOW_EXCLUSIVE, SHOW_PACKS, EDICIONES_AT, formatUsd } from '../data/biblioteca'
+import { BOOKS, BOOK_FORMAT, COLLECTION_PEN, COLLECTION_USD, PACKS, PACK_BOOKS, SHOW_BOOK_PRICES, SHOW_EXCLUSIVE, SHOW_PACKS, EDICIONES_AT, formatUsd } from '../data/biblioteca'
 import { SHOW_CATALOG, WHATSAPP_URL, mailto } from '../data/contacto'
 import { TW } from '../components/typewriter'
 import { Button, CategoryHero, FinalCta, Kicker, OtherPieces, Price, Rule, Shine, Svg, Title } from './ui'
@@ -98,6 +98,8 @@ function Books() {
                 <p className="m-book__n">{String(i + 1).padStart(2, '0')}</p>
                 <h3 className="m-book__title">{title}</h3>
               </a>
+              <p className="m-book__desc">{b.desc}</p>
+              <p className="m-book__format"><strong>Formato:</strong> {BOOK_FORMAT}</p>
               {/* Compra directa de ese libro en Amazon y, debajo, su precio en dólares (oculto) */}
               <a
                 className="m-book__buy" href={b.amazon} target="_blank" rel="noopener noreferrer" onClick={onBookClick}
@@ -247,8 +249,8 @@ export function Biblioteca() {
       <CategoryHero img={asset('biblioteca-hero.webp')} pos="20% 50%" title="Ideas que amplían la mirada" />
 
       <section id={EDICIONES_AT === 'libros' ? 'ediciones' : undefined} className="m-lib m-wrap">
-        <Kicker>Biblioteca Goberna</Kicker>
-        <Title gold="6 Títulos." after=" Distintas perspectivas" className="is-lib" />
+        <Kicker>Editorial Goberna</Kicker>
+        <Title gold={`${BOOKS.length} títulos.`} after=" Distintas perspectivas" className="is-lib" />
         <p className="m-text" data-reveal>
           Cada publicación aborda, desde una mirada rigurosa y práctica, los desafíos contemporáneos del poder, la
           política y la toma decisiones.

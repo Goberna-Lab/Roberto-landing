@@ -4,6 +4,7 @@ import circleArrow from '../assets/icons/circle-arrow.svg?raw'
 import { TW } from '../components/typewriter'
 import { CtaLink, FinalCta, Kicker, Rule, Shine, Svg, Title } from './ui'
 import { Sheet } from './Sheet'
+import { PURPOSE } from '../data/proposito'
 import { MATERIA } from '../data/materia'
 import type { MateriaPhoto } from '../data/materia'
 import './home.css'
@@ -97,34 +98,6 @@ export function Home() {
         </div>
       </section>
 
-      {/* ── El propósito ─────────────────────────────────────── */}
-      <section id="proposito" className="m-prop">
-        <div className="m-prop__col" aria-hidden>
-          <div className="m-px" data-parallax="20">
-            <img src={asset('proposito.webp')} alt="" loading="lazy" decoding="async" />
-          </div>
-        </div>
-        <div className="m-wrap m-prop__body">
-          <Kicker>El propósito</Kicker>
-          <h2 className="m-prop__title" data-words>
-            <span className="m-gold">
-              <Words text="Goberna reúne piezas para representar" />
-            </span>{' '}
-            <Words text="prestigio, distinción académica y un legado que trasciende el tiempo." />
-          </h2>
-          <p className="m-text" data-reveal>
-            GOBERNA reúne piezas creadas para representar los logros, identidad y conocimiento, convirtiendo los momentos
-            significativos en objetos con valor institucional.
-          </p>
-          <span className="m-line" data-line aria-hidden />
-          <ul className="m-prop__tags">
-            {['Reconocimiento', 'Identidad', 'Conocimiento'].map((t) => (
-              <li key={t} data-reveal>{t}</li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
       {/* ── Universos de la colección ────────────────────────── */}
       <div id="universos">
         {UNIVERSES.map((u) => (
@@ -145,6 +118,36 @@ export function Home() {
           </section>
         ))}
       </div>
+
+      {/* ── El propósito ─────────────────────────────────────── */}
+      <section id="proposito" className="m-prop">
+        <div className="m-prop__col" aria-hidden>
+          <div className="m-px" data-parallax="20">
+            <img src={asset('proposito.webp')} alt="" loading="lazy" decoding="async" />
+          </div>
+        </div>
+        <div className="m-wrap m-prop__body">
+          <Kicker>El propósito</Kicker>
+          <h2 className="m-prop__title" data-words>
+            <span className="m-gold">
+              <Words text={PURPOSE.gold} />
+            </span>{' '}
+            <Words text={PURPOSE.rest} />
+          </h2>
+          <span className="m-line" data-line aria-hidden />
+          <ul className="m-prop__links">
+            {PURPOSE.links.map((l) => (
+              <li key={l.title} data-reveal>
+                <a href={l.href}>
+                  <strong>{l.title}</strong>
+                  <span>{l.text}</span>
+                  <em>{l.cta} <span aria-hidden>→</span></em>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
       {/* ── Esenciales Goberna ───────────────────────────────── */}
       <section id="esenciales" className="m-ess">

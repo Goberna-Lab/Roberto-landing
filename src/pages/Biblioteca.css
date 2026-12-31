@@ -2,7 +2,7 @@
 .books {
   position: absolute;
   width: 1256px;
-  height: 700px; /* 690 del XD + el borde de foco del botón de compra */
+  height: 838px;
   overflow: hidden;
 }
 
@@ -16,7 +16,7 @@
   position: absolute;
   top: 0;
   width: 420px;
-  height: 690px;
+  height: 838px;
 }
 
 .book__link {
@@ -280,8 +280,47 @@
 }
 
 /* Botón amarillo de Amazon (como en la ficha de producto): compacto, con el ícono de la app */
-.book-buy {
+.book__info {
   position: absolute;
+  top: 460px;
+  width: 356px;
+  color: var(--navy);
+}
+
+.book__n {
+  font-size: max(17px, var(--fsmin, 0px));
+  font-weight: 600;
+  color: var(--gold);
+}
+
+.book__info h3 {
+  min-height: 2.6em;
+  margin-top: 6px;
+  font-size: max(20px, var(--fsmin, 0px));
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.book__desc {
+  min-height: 4.5em;
+  margin-top: 10px;
+  font-size: max(17px, var(--fsmin, 0px));
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.book__format {
+  margin: 12px 0 18px;
+  font-size: max(16px, var(--fsmin, 0px));
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.book__format strong {
+  font-weight: 600;
+}
+
+.book-buy {
   display: inline-flex;
   align-items: center;
   gap: 10px;
